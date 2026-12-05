@@ -3358,4 +3358,213 @@ td .btn {
   font-size: 1.5rem;
 }
 
+/* ============================================================
+   EXAM SECURITY GUARD (ANTI-COPIA / WATERMARK / PRIVACY CURTAIN)
+   ============================================================ */
+body.exam-protected {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -moz-user-select: none !important;
+}
+
+body.exam-protected img {
+  pointer-events: none !important;
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+}
+
+.exam-watermark-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  align-items: center;
+  justify-items: center;
+  opacity: 0.085;
+}
+
+.exam-watermark-tile {
+  transform: rotate(-28deg);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  white-space: nowrap;
+  user-select: none;
+}
+
+[data-theme="light"] .exam-watermark-tile {
+  color: #0f172a;
+}
+
+.exam-privacy-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(10, 12, 20, 0.98);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.exam-privacy-curtain.hidden {
+  display: none !important;
+}
+
+@media print {
+  body.exam-protected * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body.exam-protected::after {
+    content: "Impresión bloqueada por seguridad del examen.";
+    display: block;
+    padding: 3rem;
+    text-align: center;
+    font-size: 1.5rem;
+    color: #000;
+  }
+}
+
+/* ============================================================
+   MOBILE STUDENT BOTTOM NAVIGATION BAR & RESPONSIVE POLISH
+   ============================================================ */
+.student-bottom-nav {
+  background: rgba(17, 21, 33, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+  padding: 0.4rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+}
+
+[data-theme="light"] .student-bottom-nav {
+  background: rgba(255, 255, 255, 0.88);
+  border-top: 1px solid rgba(71, 85, 105, 0.22);
+  box-shadow: 0 -8px 25px rgba(15, 23, 42, 0.1);
+}
+
+.student-bottom-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.25rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.sbn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.25rem;
+  border-radius: 14px;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sbn-item .sbn-icon {
+  width: 2.25rem;
+  height: 1.85rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.sbn-item .sbn-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.sbn-item.active {
+  color: #c4b5fd;
+}
+
+.sbn-item.active .sbn-icon {
+  background: linear-gradient(135deg, rgba(155, 135, 245, 0.35), rgba(126, 105, 171, 0.25));
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(155, 135, 245, 0.45);
+}
+
+.sbn-item.sbn-quiz .sbn-icon {
+  color: #f472b6;
+}
+
+.sbn-item.sbn-quiz.active {
+  color: #f472b6;
+}
+
+.sbn-item.sbn-quiz.active .sbn-icon {
+  background: linear-gradient(135deg, rgba(255, 0, 127, 0.35), rgba(155, 135, 245, 0.35));
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 0, 127, 0.45);
+}
+
+.sbn-item:active {
+  transform: scale(0.93);
+}
+
+[data-theme="light"] .sbn-item {
+  color: #475569;
+}
+
+[data-theme="light"] .sbn-item.active {
+  color: #5b4a8c;
+}
+
+[data-theme="light"] .sbn-item.active .sbn-icon {
+  background: linear-gradient(135deg, rgba(126, 105, 171, 0.28), rgba(155, 135, 245, 0.25));
+  color: #4c3b7a;
+}
+
+/* Control limpio de secciones por pestaña SOLO en pantallas móviles (< 768px) */
+@media (max-width: 767px) {
+  .student-main-body {
+    padding-top: 5.25rem !important;
+  }
+
+  /* Pestaña Exámenes: oculta perfil, anuncios y material para foco directo en exámenes */
+  #view-student[data-mobile-tab="exams"] #student-profile-section,
+  #view-student[data-mobile-tab="exams"] #announcements-section,
+  #view-student[data-mobile-tab="exams"] #material-section {
+    display: none !important;
+  }
+
+  /* Pestaña Material: muestra solo el material de estudio en pantalla limpia */
+  #view-student[data-mobile-tab="material"] #student-profile-section,
+  #view-student[data-mobile-tab="material"] #announcements-section,
+  #view-student[data-mobile-tab="material"] #student-exams-section {
+    display: none !important;
+  }
+
+  #view-student[data-mobile-tab="material"] #material-section {
+    display: block !important;
+  }
+
+  /* Pestaña Inicio: muestra perfil, vacaciones, anuncios y exámenes (material tiene su propia pestaña) */
+  #view-student[data-mobile-tab="home"] #material-section {
+    display: none !important;
+  }
+}
+
+
+
 

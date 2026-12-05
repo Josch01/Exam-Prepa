@@ -6,6 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ExamApp — Plataforma de Exámenes V2</title>
   <meta name="description" content="Plataforma educativa para creación y gestión de exámenes en línea." />
+  <meta name="theme-color" content="#7E69AB" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ExamApp" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" />
@@ -309,6 +318,9 @@
           Exam<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-accent-pink to-accent-blue">App</span>
         </h1>
         <p class="text-gray-400 font-light">Plataforma Educativa de Exámenes</p>
+        <button type="button" class="pwa-install-btn hidden mt-4 px-4 py-2 rounded-xl bg-brand-500/20 hover:bg-brand-500/30 border border-brand-400/30 text-brand-300 text-xs font-bold inline-flex items-center gap-2 transition-all active:scale-95" onclick="installPWA()">
+          <i data-lucide="smartphone" class="w-4 h-4"></i> Instalar App en tu dispositivo
+        </button>
       </div>
 
       <!-- Auth Container -->
@@ -368,38 +380,42 @@
     </div>
     </div>
     <!-- ======================== VISTA: ALUMNO ======================== -->
-    <div class="view hidden w-full" id="view-student">
+    <div class="view hidden w-full" id="view-student" data-mobile-tab="home">
       <!-- Navbar -->
       <nav class="fixed top-0 w-full z-40 glass-header border-b border-white/10 transition-all duration-300" id="navbar-student">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex items-center justify-between h-20">
-            <a href="#" onclick="goHome()" class="flex items-center gap-3" data-aos="fade-right">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-400 to-accent-blue flex items-center justify-center shadow-lg shadow-brand-400/30">
-                <i data-lucide="graduation-cap" class="text-white w-6 h-6"></i>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16 sm:h-20">
+            <a href="#" onclick="setStudentMobileTab('home'); return false;" class="flex items-center gap-2.5 sm:gap-3" data-aos="fade-right">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-400 to-accent-blue flex items-center justify-center shadow-lg shadow-brand-400/30">
+                <i data-lucide="graduation-cap" class="text-white w-5 h-5 sm:w-6 sm:h-6"></i>
               </div>
-              <span class="font-outfit font-bold text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
+              <span class="font-outfit font-bold text-xl sm:text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
                 Exam<span class="text-brand-400">App</span>
               </span>
             </a>
             
-            <div class="flex items-center gap-4" data-aos="fade-left">
-              <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 glass-panel">
-                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-sm font-bold shadow-inner" id="student-avatar-sm"></div>
+            <div class="flex items-center gap-1.5 sm:gap-4" data-aos="fade-left">
+              <button type="button" class="pwa-install-btn hidden px-2.5 sm:px-3 py-2 rounded-xl bg-brand-500/20 hover:bg-brand-500/30 border border-brand-400/30 text-brand-300 text-xs font-bold items-center gap-1.5 transition-all active:scale-95 flex" onclick="installPWA()" title="Instalar ExamApp">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Instalar App</span>
+              </button>
+              <div class="flex items-center gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/5 border border-white/10 glass-panel">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-xs sm:text-sm font-bold shadow-inner" id="student-avatar-sm"></div>
                 <span class="text-sm font-medium mr-1 hidden sm:block" id="student-name-sm">Alumno</span>
               </div>
-              <button class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95 group theme-toggle-btn" onclick="toggleTheme()" id="theme-btn-student">
-                <i data-lucide="sun" class="w-5 h-5 text-gray-300 group-hover:text-white transition-colors theme-toggle-icon"></i>
+              <button class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95 group theme-toggle-btn" onclick="toggleTheme()" id="theme-btn-student" title="Cambiar tema">
+                <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-300 group-hover:text-white transition-colors theme-toggle-icon"></i>
               </button>
-              <button class="p-2 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/50 transition-all active:scale-95 group" onclick="logout()">
-                <i data-lucide="log-out" class="w-5 h-5 text-gray-300 group-hover:text-red-400 transition-colors"></i>
+              <button class="p-2 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/50 transition-all active:scale-95 group" onclick="logout()" title="Cerrar sesión">
+                <i data-lucide="log-out" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-300 group-hover:text-red-400 transition-colors"></i>
               </button>
             </div>
           </div>
         </div>
       </nav>
 
-      <!-- Botones flotantes (Mensaje y Live Quiz) -->
-      <button class="fixed bottom-24 right-6 z-40 group flex items-center justify-center w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 shadow-lg transition-all duration-300 hover:scale-110" id="fab-msg-btn" onclick="openComposeModal()" title="Mensaje / Sugerencia">
+      <!-- Botones flotantes solo en escritorio (en celular van en la barra inferior) -->
+      <button class="hidden md:flex fixed bottom-24 right-6 z-40 group items-center justify-center w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 shadow-lg transition-all duration-300 hover:scale-110" id="fab-msg-btn" onclick="openComposeModal()" title="Mensaje / Sugerencia">
         <i data-lucide="message-circle" class="w-6 h-6 text-white"></i>
         <span class="absolute top-0 right-0 flex h-3 w-3">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
@@ -407,7 +423,7 @@
         </span>
       </button>
 
-      <button class="fixed bottom-8 right-6 z-50 group flex items-center gap-0 overflow-hidden rounded-full bg-gradient-to-r from-[#ff007f] to-brand-400 p-1 shadow-[0_0_30px_rgba(255,0,127,0.4)] hover:shadow-[0_0_40px_rgba(255,0,127,0.6)] hover:scale-105 transition-all duration-300" id="fab-live-btn" onclick="showStudentLiveSection()" title="Quiz en Vivo" data-aos="zoom-in" data-aos-delay="500">
+      <button class="hidden md:flex fixed bottom-8 right-6 z-50 group items-center gap-0 overflow-hidden rounded-full bg-gradient-to-r from-[#ff007f] to-brand-400 p-1 shadow-[0_0_30px_rgba(255,0,127,0.4)] hover:shadow-[0_0_40px_rgba(255,0,127,0.6)] hover:scale-105 transition-all duration-300" id="fab-live-btn" onclick="showStudentLiveSection()" title="Quiz en Vivo" data-aos="zoom-in" data-aos-delay="500">
         <div class="bg-black/20 backdrop-blur-md rounded-full px-5 py-3 flex items-center gap-2">
           <i data-lucide="zap" class="w-6 h-6 text-white fill-white/50 animate-pulse"></i>
           <span class="font-outfit font-bold text-white tracking-wide">¡Quiz en Vivo!</span>
@@ -415,67 +431,111 @@
       </button>
 
       <!-- Main Body -->
-      <div class="relative z-10 pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="relative z-10 pt-22 sm:pt-32 pb-28 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto student-main-body">
         <!-- Perfil -->
-        <div class="flex flex-col md:flex-row items-center md:items-start gap-8 mb-16" data-aos="fade-up">
-          <div class="relative group">
+        <div id="student-profile-section" class="flex flex-col md:flex-row items-center md:items-start gap-5 md:gap-8 mb-8 md:mb-16" data-aos="fade-up">
+          <div class="relative group hidden md:block">
             <div class="absolute -inset-1 bg-gradient-to-r from-brand-400 to-accent-pink rounded-[2rem] blur opacity-40 group-hover:opacity-60 transition duration-500"></div>
             <div class="relative w-32 h-32 md:w-40 md:h-40 rounded-[2rem] bg-gradient-to-tr from-purple-600 to-brand-400 p-1">
               <div class="w-full h-full bg-brand-900 rounded-[1.8rem] flex items-center justify-center overflow-hidden text-5xl md:text-6xl font-outfit font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-white/40" id="student-avatar-big"></div>
             </div>
           </div>
           
-          <div class="text-center md:text-left pt-2 flex-1">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-400/10 border border-brand-400/20 text-brand-400 text-xs font-semibold uppercase tracking-wider mb-3">
-              <i data-lucide="map-pin" class="w-3 h-3"></i> <span id="student-display-section">Sin sección</span>
+          <div class="text-center md:text-left pt-1 md:pt-2 flex-1 w-full">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-400/10 border border-brand-400/20 text-brand-400 text-xs font-semibold uppercase tracking-wider mb-2.5 max-w-full flex-wrap justify-center">
+              <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i> <span id="student-display-section">Sin sección</span>
             </div>
-            <h1 class="font-outfit text-4xl md:text-5xl font-extrabold tracking-tight mb-2" id="student-display-name">Nombre del Alumno</h1>
-            <p class="text-gray-400 mb-6 font-light" id="student-display-email">correo@ejemplo.com</p>
+            <h1 class="font-outfit text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-1 md:mb-2" id="student-display-name">Nombre del Alumno</h1>
+            <p class="text-gray-400 text-xs sm:text-base mb-4 md:mb-6 font-light truncate" id="student-display-email">correo@ejemplo.com</p>
             
-            <div class="flex flex-wrap justify-center md:justify-start gap-3">
-              <button class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium transition-all flex items-center gap-2" onclick="openHistoryModal()">
+            <div class="flex flex-wrap justify-center md:justify-start gap-2.5 sm:gap-3">
+              <button class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium transition-all flex items-center gap-2" onclick="openHistoryModal()">
                 <i data-lucide="bar-chart-2" class="w-4 h-4 text-brand-400"></i> Mi Historial
               </button>
-              <button class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium transition-all flex items-center gap-2" onclick="openLeaderboardModal()">
+              <button class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium transition-all flex items-center gap-2" onclick="openLeaderboardModal()">
                 <i data-lucide="trophy" class="w-4 h-4 text-yellow-400"></i> Ranking
               </button>
-              <button class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95 group" onclick="openChangePasswordModal()" title="Cambiar contraseña">
-                <i data-lucide="key" class="w-5 h-5 text-gray-400 group-hover:text-white transition-colors"></i>
+              <button class="px-3.5 sm:px-5 py-2 sm:py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95 group" onclick="openChangePasswordModal()" title="Cambiar contraseña">
+                <i data-lucide="key" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 group-hover:text-white transition-colors"></i>
               </button>
             </div>
           </div>
           
           <!-- Student Global Score Gamified -->
-          <div class="glass-card rounded-3xl p-6 border border-white/10 min-w-[220px] text-center" data-aos="fade-left" data-aos-delay="200">
-            <p class="text-gray-400 text-sm font-medium mb-1">Puntaje Global</p>
-            <div id="student-global-score" class="text-5xl font-outfit font-black text-transparent bg-clip-text bg-gradient-to-b from-yellow-300 to-yellow-600 mb-2">0</div>
-            <div class="w-full bg-white/5 rounded-full h-2 mb-2 overflow-hidden">
-              <div id="student-global-progress" class="bg-gradient-to-r from-yellow-500 to-orange-400 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+          <div class="glass-card rounded-3xl p-4 sm:p-6 border border-white/10 w-full md:w-auto md:min-w-[220px] text-center" data-aos="fade-left" data-aos-delay="200">
+            <div class="flex md:flex-col items-center justify-between md:justify-center gap-3 md:gap-0">
+              <div class="text-left md:text-center">
+                <p class="text-gray-400 text-xs sm:text-sm font-medium mb-0.5 md:mb-1">Puntaje Global</p>
+                <div id="student-global-score" class="text-3xl sm:text-5xl font-outfit font-black text-transparent bg-clip-text bg-gradient-to-b from-yellow-300 to-yellow-600 md:mb-2">0</div>
+              </div>
+              <div class="flex-1 md:w-full max-w-[180px] md:max-w-none">
+                <div class="w-full bg-white/5 rounded-full h-2 mb-1.5 md:mb-2 overflow-hidden">
+                  <div id="student-global-progress" class="bg-gradient-to-r from-yellow-500 to-orange-400 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+                </div>
+                <p id="student-global-level-text" class="text-[11px] sm:text-xs text-gray-400 md:text-gray-500">Nivel Bronce</p>
+              </div>
             </div>
-            <p id="student-global-level-text" class="text-xs text-gray-500">Nivel Bronce</p>
           </div>
         </div>
 
+        <!-- Banner automático temporal de vacaciones (desaparece al terminar) -->
+        <div id="student-vacation-banner" class="hidden mb-6 md:mb-8"></div>
+
         <!-- Anuncios -->
-        <div id="announcements-section" class="mb-12"></div>
+        <div id="announcements-section" class="mb-8 md:mb-12"></div>
 
         <!-- Material de estudio -->
-        <div id="material-section" style="display:none;" class="mb-12">
-          <h2 class="text-2xl font-outfit font-bold flex items-center gap-2 mb-6">
-            <i data-lucide="library" class="text-brand-400"></i> Material de Estudio
-          </h2>
-          <div id="material-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="material-section" style="display:none;" class="mb-8 md:mb-12">
+          <div class="mb-5">
+            <h2 class="text-xl sm:text-2xl font-outfit font-bold flex items-center gap-2">
+              <i data-lucide="library" class="w-5 h-5 sm:w-6 sm:h-6 text-brand-400"></i> Material de Estudio
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1 md:hidden">Material disponible de tu módulo actual y anteriores.</p>
+          </div>
+          <div id="material-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
         </div>
 
-        <div class="mb-6 flex items-center justify-between" data-aos="fade-in" data-aos-delay="300">
-          <h2 class="text-2xl font-outfit font-bold flex items-center gap-2">
-            <i data-lucide="book-open" class="text-brand-400"></i> Exámenes Disponibles
-          </h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="exams-grid">
-          <!-- generado dinámicamente -->
+        <!-- Bloque de Exámenes -->
+        <div id="student-exams-section">
+          <!-- Banner de progreso de módulo actual -->
+          <div id="student-module-progress-banner" class="hidden mb-5 md:mb-6"></div>
+
+          <div class="mb-5 md:mb-6 flex items-center justify-between" data-aos="fade-in" data-aos-delay="300">
+            <h2 class="text-xl sm:text-2xl font-outfit font-bold flex items-center gap-2">
+              <i data-lucide="book-open" class="w-5 h-5 sm:w-6 sm:h-6 text-brand-400"></i> Exámenes Disponibles
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" id="exams-grid">
+            <!-- generado dinámicamente -->
+          </div>
         </div>
       </div>
+
+      <!-- Barra de navegación inferior fija para celular (solo en vista alumno; oculta en exámenes) -->
+      <nav id="student-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 student-bottom-nav" aria-label="Navegación móvil alumno">
+        <div class="student-bottom-nav-inner">
+          <button type="button" class="sbn-item active" id="sbn-home" onclick="setStudentMobileTab('home')">
+            <span class="sbn-icon"><i data-lucide="home" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Inicio</span>
+          </button>
+          <button type="button" class="sbn-item" id="sbn-exams" onclick="setStudentMobileTab('exams')">
+            <span class="sbn-icon"><i data-lucide="book-open" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Exámenes</span>
+          </button>
+          <button type="button" class="sbn-item" id="sbn-material" onclick="setStudentMobileTab('material')">
+            <span class="sbn-icon"><i data-lucide="folder-open" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Material</span>
+          </button>
+          <button type="button" class="sbn-item sbn-quiz" id="sbn-quiz" onclick="openMobileLiveQuizTab()">
+            <span class="sbn-icon"><i data-lucide="zap" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Quiz</span>
+          </button>
+          <button type="button" class="sbn-item" id="sbn-msg" onclick="openComposeModal()">
+            <span class="sbn-icon"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Mensaje</span>
+          </button>
+        </div>
+      </nav>
     </div>
 
     <!-- ======================== MODAL: QUIZ EN VIVO (alumno) ======================== -->
@@ -580,41 +640,41 @@
 
     <!-- ======================== VISTA: EXAMEN ======================== -->
     <div class="view hidden w-full" id="view-exam">
-      <!-- Exam Navbar (Minimalist) -->
+      <!-- Exam Navbar (Minimalist — SIN barra inferior para máxima visibilidad) -->
       <nav class="fixed top-0 w-full z-40 glass-header border-b border-white/10">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
-          <div class="flex items-center justify-between h-16">
-            <a href="#" onclick="goHome()" class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6">
+          <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
+            <a href="#" onclick="goHome(); return false;" class="flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors shrink-0 px-2 py-1.5 rounded-xl hover:bg-white/5">
               <i data-lucide="arrow-left" class="w-5 h-5"></i>
-              <span class="font-medium text-sm hidden sm:inline">Salir del examen</span>
+              <span class="font-medium text-xs sm:text-sm">Salir</span>
             </a>
-            <div class="flex-1 text-center">
-              <span id="exam-nav-title" class="font-outfit font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-accent-blue"></span>
+            <div class="flex-1 text-center min-w-0 px-1">
+              <span id="exam-nav-title" class="font-outfit font-bold text-sm sm:text-base tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-accent-blue truncate block"></span>
             </div>
-            <button class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-gray-400 hover:text-white" onclick="toggleTheme()">
-              <i data-lucide="sun" class="w-5 h-5 theme-toggle-icon"></i>
+            <button class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-gray-400 hover:text-white shrink-0" onclick="toggleTheme()" title="Cambiar tema">
+              <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 theme-toggle-icon"></i>
             </button>
           </div>
         </div>
       </nav>
 
-      <div class="relative z-10 pt-24 pb-20 px-4 sm:px-6 max-w-4xl mx-auto w-full">
+      <div class="relative z-10 pt-20 sm:pt-24 pb-10 sm:pb-20 px-3 sm:px-6 max-w-4xl mx-auto w-full">
         <!-- Contenedor de pregunta -->
         <div id="exam-question-view" class="w-full">
           
           <!-- Progress Bar Header -->
-          <div class="mb-8" data-aos="fade-down">
+          <div class="mb-5 sm:mb-8" data-aos="fade-down">
             <!-- Stats Row -->
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-3 text-sm font-medium">
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-300" id="exam-counter"></span>
-                <span class="px-3 py-1 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hidden flex items-center gap-1.5 font-bold" id="exam-timer">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3 text-xs sm:text-sm font-medium">
+              <div class="flex items-center gap-2 sm:gap-4">
+                <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-300" id="exam-counter"></span>
+                <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hidden flex items-center gap-1.5 font-bold" id="exam-timer">
                   <i data-lucide="clock" class="w-4 h-4"></i> --:--
                 </span>
               </div>
-              <div class="flex items-center gap-3">
-                <span class="px-3 py-1 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 hidden" id="exam-flagged-count">🔖 0 pendientes</span>
-                <span class="px-3 py-1 rounded-lg bg-brand-400/10 border border-brand-400/20 text-brand-300 tracking-wider" id="exam-score-live">✅ 0 / ❌ 0</span>
+              <div class="flex items-center gap-2 sm:gap-3">
+                <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 hidden inline-flex items-center gap-1" id="exam-flagged-count"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i> 0 pendientes</span>
+                <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-brand-400/10 border border-brand-400/20 text-brand-300 tracking-wider inline-flex items-center" id="exam-score-live">0 / 0</span>
               </div>
             </div>
             
@@ -625,27 +685,32 @@
           </div>
 
           <!-- Question Card -->
-          <div class="glass-card rounded-3xl border border-white/10 p-6 md:p-8 mb-8" data-aos="zoom-in">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-brand-400 font-bold mb-6 text-sm" id="question-num-label"></div>
+          <div class="glass-card rounded-3xl border border-white/10 p-4 sm:p-6 md:p-8 mb-5 sm:mb-8" data-aos="zoom-in">
+            <div class="flex items-center justify-between gap-2 mb-4 sm:mb-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-white/5 border border-white/10 text-brand-400 font-bold text-xs sm:text-sm" id="question-num-label"></div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-400 px-2.5 py-1 rounded-lg bg-white/5 border border-white/5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-400"></i> Protegido
+              </span>
+            </div>
             
             <!-- Question Text (LaTeX compatible) -->
-            <div class="latex-container text-xl md:text-2xl font-semibold mb-8 leading-relaxed text-gray-100 min-h-[100px]" id="question-text"></div>
+            <div class="latex-container text-base sm:text-xl md:text-2xl font-semibold mb-5 sm:mb-8 leading-relaxed text-gray-100 min-h-[70px] sm:min-h-[100px]" id="question-text"></div>
             
             <!-- Options Grid -->
-            <div class="flex flex-col gap-3" id="options-list"></div>
+            <div class="flex flex-col gap-2.5 sm:gap-3" id="options-list"></div>
             
             <!-- Feedback Box -->
-            <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl border font-medium text-sm"></div>
+            <div id="feedback-box" class="hidden mt-5 sm:mt-6 p-4 rounded-xl border font-medium text-sm"></div>
           </div>
 
           <!-- Actions -->
-          <div class="flex items-center justify-between mt-8">
-            <button class="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 font-bold transition-all flex items-center gap-2" id="btn-skip" onclick="skipQuestion()" style="display:none;">
-              <i data-lucide="bookmark-plus" class="w-5 h-5"></i> Saltar
+          <div class="flex items-center justify-between gap-3 mt-4 sm:mt-8">
+            <button class="px-4 sm:px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 font-bold text-sm transition-all flex items-center justify-center gap-2 shrink-0" id="btn-skip" onclick="skipQuestion()" style="display:none;">
+              <i data-lucide="bookmark-plus" class="w-4 h-4 sm:w-5 sm:h-5"></i> Saltar
             </button>
             <!-- Spacer to push next button to right if skip is hidden -->
-            <div class="flex-1"></div>
-            <button class="px-8 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-brand-400 hover:from-brand-500 hover:to-brand-400 text-white font-bold shadow-lg shadow-brand-400/20 transition-all hover:-translate-y-0.5 flex items-center gap-2" id="btn-next" onclick="nextQuestion()">
+            <div class="hidden sm:block sm:flex-1"></div>
+            <button class="flex-1 sm:flex-none px-5 sm:px-8 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-brand-400 hover:from-brand-500 hover:to-brand-400 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-400/20 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2" id="btn-next" onclick="nextQuestion()">
               Siguiente <i data-lucide="chevron-right" class="w-5 h-5"></i>
             </button>
           </div>
@@ -737,14 +802,28 @@
                   <span class="hidden sm:inline font-semibold text-sm">Gestión</span>
                   <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 hidden sm:inline transition-transform" id="icon-drop-gest"></i>
                 </button>
-                <div id="drop-gest" class="hidden absolute right-0 mt-3 w-48 bg-gray-900 border border-white/10 rounded-2xl shadow-xl overflow-hidden z-50">
+                <div id="drop-gest" class="hidden absolute right-0 mt-3 w-52 bg-gray-900 border border-white/10 rounded-2xl shadow-xl overflow-hidden z-50">
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('students'); toggleDropdown('drop-gest')"><i data-lucide="users" class="w-4 h-4 text-gray-400"></i> Alumnos</button>
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('exams'); toggleDropdown('drop-gest')"><i data-lucide="file-text" class="w-4 h-4 text-gray-400"></i> Exámenes</button>
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('material'); toggleDropdown('drop-gest')"><i data-lucide="book-open" class="w-4 h-4 text-gray-400"></i> Material</button>
                   <div class="border-t border-white/10 my-1"></div>
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('announcements'); toggleDropdown('drop-gest')"><i data-lucide="megaphone" class="w-4 h-4 text-gray-400"></i> Anuncios</button>
+                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm text-emerald-300" onclick="showPanel('live'); initLivePanel(); toggleDropdown('drop-gest')"><i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i> Quiz en Vivo</button>
+                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm text-brand-300 font-semibold" onclick="showPanel('settings'); toggleDropdown('drop-gest')"><i data-lucide="sliders" class="w-4 h-4 text-brand-400"></i> Ajustes y Secciones</button>
                 </div>
               </div>
+
+              <!-- Button: Ajustes rápidos -->
+              <button class="p-2 flex items-center gap-2 rounded-xl bg-brand-500/15 hover:bg-brand-500/25 text-brand-300 border border-brand-400/25 transition-all active:scale-95" onclick="showPanel('settings')" title="Ajustes de Secciones y Módulos">
+                <i data-lucide="settings" class="w-5 h-5"></i>
+                <span class="hidden lg:inline text-xs font-bold">Ajustes</span>
+              </button>
+
+              <!-- Button: Instalar PWA -->
+              <button type="button" class="pwa-install-btn hidden p-2 sm:px-3 flex items-center gap-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 text-xs font-bold transition-all active:scale-95" onclick="installPWA()" title="Instalar ExamApp">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span class="hidden lg:inline">Instalar</span>
+              </button>
 
               <!-- Button: Herramientas (En Vivo) -->
               <button class="hidden sm:flex p-2 items-center gap-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 transition-all active:scale-95" onclick="showPanel('live');initLivePanel()" title="Quiz en Vivo">
@@ -788,8 +867,8 @@
           
           <!-- Hero Header -->
           <div class="mb-12">
-            <div class="inline-block px-4 py-1.5 rounded-full bg-brand-400/10 border border-brand-400/20 text-brand-400 text-sm font-semibold mb-4 backdrop-blur-md">
-              👋 Bienvenido de vuelta
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-400/10 border border-brand-400/20 text-brand-400 text-sm font-semibold mb-4 backdrop-blur-md">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Bienvenido de vuelta
             </div>
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <h1 class="font-outfit text-5xl md:text-6xl font-extrabold tracking-tight">
@@ -865,7 +944,7 @@
               <div class="relative h-64 w-full"><canvas id="chart-timeline"></canvas></div>
             </div>
             <div class="glass-card p-6 rounded-3xl border border-white/5 hover:border-white/10 transition-colors">
-              <h3 class="text-lg font-outfit font-bold mb-4 text-gray-200 flex items-center gap-2">❓ Top preguntas más difíciles</h3>
+              <h3 class="text-lg font-outfit font-bold mb-4 text-gray-200 flex items-center gap-2"><i data-lucide="help-circle" class="w-5 h-5 text-brand-400"></i> Top preguntas más difíciles</h3>
               <div class="overflow-y-auto custom-scrollbar h-64 pr-2" id="hardest-questions-table"></div>
             </div>
           </div>
@@ -873,7 +952,10 @@
 
         <!-- Panel: Alumnos -->
         <div class="admin-panel hidden w-full fade-in" id="panel-students">
-          <h1 class="text-3xl font-outfit font-bold mb-8">Directorio de Alumnos</h1>
+          <h1 class="text-3xl font-outfit font-bold mb-6 flex items-center gap-3"><i data-lucide="users" class="w-8 h-8 text-brand-400"></i> Directorio de Alumnos</h1>
+
+          <!-- Alerta rápida de alumnos sin sección oficial -->
+          <div id="students-unassigned-alert" class="hidden glass-panel rounded-2xl p-4 border border-amber-500/30 bg-amber-500/10 mb-5"></div>
           
           <!-- Filtros -->
           <div class="flex flex-col xl:flex-row flex-wrap gap-4 mb-6 p-4 glass-panel rounded-2xl items-center relative z-20">
@@ -890,8 +972,8 @@
               <div class="relative w-full sm:w-48" id="container-filter-role">
                 <select id="filter-role" onchange="applyStudentFilters()" class="hidden">
                   <option value="">Todos los roles</option>
-                  <option value="student">👤 Alumnos</option>
-                  <option value="admin">👨‍🏫 Profesores</option>
+                  <option value="student">Alumnos</option>
+                  <option value="admin">Profesores</option>
                 </select>
               </div>
               <button class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-gray-300" onclick="renderAdmin()" title="Refrescar">
@@ -920,8 +1002,8 @@
 
         <!-- Panel: Exámenes -->
         <div class="admin-panel hidden w-full fade-in" id="panel-exams">
-          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-            <h1 class="text-3xl font-outfit font-bold">Gestión de Exámenes</h1>
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+            <h1 class="text-3xl font-outfit font-bold flex items-center gap-3"><i data-lucide="file-text" class="w-8 h-8 text-brand-400"></i> Gestión de Exámenes</h1>
             <div class="flex flex-wrap gap-3">
               <button class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-gray-300 font-medium transition-colors flex items-center gap-2" onclick="openLatexModal()">
                 <i data-lucide="download" class="w-4 h-4"></i> Importar LaTeX
@@ -930,6 +1012,17 @@
                 <i data-lucide="plus" class="w-4 h-4"></i> Nuevo examen
               </button>
             </div>
+          </div>
+
+          <!-- Filtros de Exámenes -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-6 p-4 glass-panel rounded-2xl items-center">
+            <div class="relative flex-1 w-full">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4"></i>
+              <input type="text" id="filter-exams-search" placeholder="Buscar examen por título o descripción..." class="w-full bg-black/40 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-400" oninput="applyExamsFilter()" />
+            </div>
+            <select id="filter-exams-module" class="w-full sm:w-56 bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-400" onchange="applyExamsFilter()">
+              <option value="">Todos los módulos</option>
+            </select>
           </div>
           
           <div class="glass-card rounded-2xl border border-white/10 overflow-hidden">
@@ -957,9 +1050,20 @@
               <i data-lucide="plus" class="w-4 h-4"></i> Agregar material
             </button>
           </div>
-          <p class="text-gray-400 text-sm mb-8 max-w-2xl px-4 py-3 bg-white/5 border border-white/10 rounded-xl">
-            <i data-lucide="info" class="inline w-4 h-4 text-brand-400 mr-1"></i> El <strong>Título</strong> debe coincidir exactamente con el título del examen para que el alumno vea el material cuando tenga permiso.
+          <p class="text-gray-400 text-sm mb-5 max-w-2xl px-4 py-3 bg-white/5 border border-white/10 rounded-xl">
+            <i data-lucide="info" class="inline w-4 h-4 text-brand-400 mr-1"></i> El <strong>Título</strong> debe coincidir con el módulo (ej. <em>Módulo 8</em>) para que el alumno vea el material automáticamente mientras lo cursa.
           </p>
+
+          <!-- Filtros de Material -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-6 p-4 glass-panel rounded-2xl items-center">
+            <div class="relative flex-1 w-full">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4"></i>
+              <input type="text" id="filter-material-search" placeholder="Buscar material por módulo o nombre de archivo..." class="w-full bg-black/40 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-400" oninput="applyMaterialFilter()" />
+            </div>
+            <select id="filter-material-module" class="w-full sm:w-56 bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-400" onchange="applyMaterialFilter()">
+              <option value="">Todos los módulos</option>
+            </select>
+          </div>
           
           <div class="glass-card rounded-2xl border border-white/10 overflow-hidden">
             <div class="overflow-x-auto w-full">
@@ -1128,10 +1232,115 @@
 
           <!-- Lado D: Final -->
           <div id="live-final" class="hidden flex flex-col items-center justify-center py-20">
-            <div class="text-8xl mb-8 animate-bounce">🏆</div>
+            <div class="w-24 h-24 rounded-3xl bg-yellow-500/20 border border-yellow-400/30 flex items-center justify-center mb-8 animate-bounce">
+              <i data-lucide="trophy" class="w-14 h-14 text-yellow-400"></i>
+            </div>
             <h2 class="font-outfit text-5xl font-black mb-16 text-white text-center">¡El Quiz ha terminado!</h2>
             <div id="lq-final-podium" class="w-full max-w-4xl flex justify-center items-end gap-2 sm:gap-6 h-64 mb-16"></div>
             <button class="px-8 py-4 rounded-xl bg-white border border-white text-black font-bold text-lg hover:bg-transparent hover:text-white transition-all shadow-[0_0_30px_rgba(255,255,255,0.3)]" onclick="lqReset()">Iniciar un nuevo Quiz</button>
+          </div>
+        </div>
+
+        <!-- Panel: Ajustes (Secciones Oficiales y Calendario de Módulos) -->
+        <div class="admin-panel hidden w-full fade-in" id="panel-settings">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+            <div>
+              <h1 class="text-3xl font-outfit font-bold flex items-center gap-3">
+                <i data-lucide="sliders" class="w-8 h-8 text-brand-400"></i> Ajustes de Secciones y Módulos
+              </h1>
+              <p class="text-gray-400 text-sm mt-1">Crea secciones oficiales, asigna profesores y controla el módulo y semana actual para abrir exámenes automáticamente.</p>
+            </div>
+            <button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-400 hover:from-brand-500 hover:to-brand-400 text-white font-bold shadow-lg shadow-brand-400/20 transition-all flex items-center gap-2 shrink-0" onclick="openCreateSectionModal()">
+              <i data-lucide="plus" class="w-4 h-4"></i> Nueva Sección
+            </button>
+          </div>
+
+          <!-- Pestañas de Ajustes -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="settings-tab-sections" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all bg-brand-500 text-white" onclick="switchSettingsTab('sections')">
+                <i data-lucide="layers" class="w-4 h-4"></i> Secciones y Avance
+              </button>
+              <button id="settings-tab-vacations" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all bg-white/5 text-gray-400 hover:text-white" onclick="switchSettingsTab('vacations')">
+                <i data-lucide="calendar-off" class="w-4 h-4"></i> Vacaciones
+              </button>
+              <button id="settings-tab-schedule" class="px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-all bg-white/5 text-gray-400 hover:text-white" onclick="switchSettingsTab('schedule')">
+                <i data-lucide="calendar-range" class="w-4 h-4"></i> Duración de Módulos (1–22)
+              </button>
+            </div>
+            <div id="settings-teacher-filter-wrap" class="flex items-center gap-2">
+              <label for="settings-teacher-filter" class="text-xs text-gray-400 font-semibold">Profesor:</label>
+              <select id="settings-teacher-filter" class="bg-black/40 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-400" onchange="setSettingsTeacherFilter(this.value)">
+                <option value="all">Todos los profesores</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Vista 1: Secciones Oficiales -->
+          <div id="settings-view-sections" class="flex flex-col gap-6">
+            <div id="settings-legacy-banner" class="hidden glass-panel rounded-2xl p-4 border border-amber-500/30 bg-amber-500/5"></div>
+            <div id="settings-sections-list" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+          </div>
+
+          <!-- Vista 2: Vacaciones y Periodos Inhábiles -->
+          <div id="settings-view-vacations" class="hidden flex flex-col gap-6">
+            <div class="glass-card rounded-3xl p-6 border border-white/10">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-outfit font-bold text-lg text-white">Programar periodo de vacaciones</h3>
+                  <p class="text-xs text-gray-400">Durante las fechas seleccionadas las semanas se pausan automáticamente y al concluir desaparece el aviso de vacaciones.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1.5">Nombre del periodo *</label>
+                  <input type="text" id="vac-title" placeholder="Ej: Semana Santa, Invierno..." class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1.5">Fecha de inicio *</label>
+                  <input type="date" id="vac-start-date" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1.5">Fecha de fin (último día) *</label>
+                  <input type="date" id="vac-end-date" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-400" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-300 mb-1.5">Aplica a</label>
+                  <select id="vac-section-select" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-400">
+                    <option value="">Todas las secciones (Global)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs text-gray-400 font-medium">Atajos desde fecha de inicio:</span>
+                  <button type="button" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 transition-colors" onclick="setVacationWeeksShortcut(1)">1 semana</button>
+                  <button type="button" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 transition-colors" onclick="setVacationWeeksShortcut(2)">2 semanas</button>
+                  <button type="button" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-200 transition-colors" onclick="setVacationWeeksShortcut(3)">3 semanas</button>
+                </div>
+                <button type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-brand-500 hover:from-sky-500 hover:to-brand-400 text-white font-bold text-sm shadow-lg inline-flex items-center gap-2" onclick="saveVacation()">
+                  <i data-lucide="calendar-check" class="w-4 h-4"></i> Guardar vacaciones
+                </button>
+              </div>
+            </div>
+
+            <div id="settings-vacations-list" class="flex flex-col gap-3"></div>
+          </div>
+
+          <!-- Vista 3: Calendario de 22 Módulos -->
+          <div id="settings-view-schedule" class="hidden flex flex-col gap-6">
+            <div class="glass-panel rounded-2xl p-4 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <p class="text-sm text-gray-300">Define cuántas semanas dura cada uno de los 22 módulos. Cuando una sección completa las semanas de un módulo, avanza automáticamente al siguiente.</p>
+              <button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-400 text-white font-bold text-sm shadow-lg flex items-center gap-2 shrink-0" onclick="saveModuleSchedule()">
+                <i data-lucide="save" class="w-4 h-4"></i> Guardar calendario
+              </button>
+            </div>
+            <div id="settings-schedule-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
           </div>
         </div>
 
@@ -1211,8 +1420,18 @@
           <input type="text" id="edit-student-name" readonly class="w-full bg-black/50 border border-white/5 rounded-xl px-4 py-3 text-gray-500 cursor-not-allowed" />
         </div>
         <div>
-          <label class="block text-sm font-medium text-gray-400 mb-1.5 ml-1">Sección</label>
-          <input type="text" id="edit-student-section" placeholder="Ej: 3A, Grupo 2..." class="w-full bg-black/30 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-400" />
+          <label class="block text-sm font-medium text-gray-400 mb-1.5 ml-1">Sección oficial</label>
+          <select id="edit-student-section" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-400">
+            <option value="">— Sin sección asignada —</option>
+          </select>
+          <p id="edit-student-legacy-hint" class="hidden text-xs text-amber-400 mt-1.5 ml-1"></p>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-400 mb-1.5 ml-1">Módulo de ingreso del alumno</label>
+          <select id="edit-student-start-module" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-400">
+            <option value="">Automático (módulo actual de la sección)</option>
+          </select>
+          <p class="text-[11px] text-gray-500 mt-1 ml-1">Solo se abrirán exámenes a partir de este módulo conforme concluyan sus semanas (ciclo 1→22→1).</p>
         </div>
         <div class="mt-2">
           <label class="block text-sm font-medium text-white mb-3 ml-1">Permisos de examen</label>
@@ -1660,7 +1879,121 @@
     </div>
   </div>
 
-  <script src="app.js?v=11"></script>
+  <!-- ======================== MODAL: CREAR / EDITAR SECCIÓN OFICIAL ======================== -->
+  <div class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" id="modal-section">
+    <div class="glass-card w-full max-w-lg rounded-3xl border border-white/10 flex flex-col max-h-[90vh] shadow-2xl">
+      <div class="flex items-center justify-between p-6 border-b border-white/10">
+        <h3 class="text-xl font-outfit font-bold text-white flex items-center gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-brand-400"></i> <span id="modal-section-title">Nueva Sección Oficial</span>
+        </h3>
+        <button class="p-2 rounded-xl hover:bg-white/10 text-gray-400 transition-colors" onclick="closeModal('modal-section')"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-6 overflow-y-auto custom-scrollbar flex flex-col gap-4">
+        <input type="hidden" id="sec-modal-id" />
+        <input type="hidden" id="sec-modal-prev-name" />
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-1.5">Nombre de la sección *</label>
+          <input type="text" id="sec-modal-name" placeholder="Ej: Sabatino 8-11, Semanal 9-10, Dominical..." class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-400" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-300 mb-1.5">Profesor responsable</label>
+          <select id="sec-modal-teacher" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-400"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1.5">Módulo actual</label>
+            <select id="sec-modal-module" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-400" onchange="onModalSectionModuleChange()"></select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-300 mb-1.5">Semana actual</label>
+            <select id="sec-modal-week" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-400"></select>
+          </div>
+        </div>
+        <input type="hidden" id="sec-modal-mode" value="up_to_current" />
+        <div class="p-3.5 rounded-xl bg-brand-500/10 border border-brand-400/20 text-xs text-gray-300 leading-relaxed">
+          <strong class="text-brand-300 block mb-1">¿Cómo se abren los módulos automáticamente?</strong>
+          • <strong>Material de estudio:</strong> disponible durante el módulo en curso y anteriores cursados.<br/>
+          • <strong>Exámenes:</strong> se abren automáticamente al terminar las semanas del módulo (acumulativo desde el módulo en que ingresó cada alumno, ciclo 1→22→1).
+        </div>
+        <div class="flex flex-col gap-2.5 pt-1">
+          <label class="flex items-center gap-2.5 cursor-pointer text-sm text-gray-300">
+            <input type="checkbox" id="sec-modal-autounlock" checked class="w-4 h-4 rounded accent-brand-400" />
+            <span>Activar apertura automática de exámenes y material</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer text-sm text-gray-300">
+            <input type="checkbox" id="sec-modal-autoadvance" checked class="w-4 h-4 rounded accent-brand-400" />
+            <span>Avanzar semana y módulo automáticamente cada 7 días</span>
+          </label>
+        </div>
+      </div>
+      <div class="p-6 border-t border-white/10 flex justify-end gap-3 bg-black/20 rounded-b-3xl">
+        <button class="px-5 py-2.5 rounded-xl text-gray-400 hover:bg-white/5 transition-colors font-medium" onclick="closeModal('modal-section')">Cancelar</button>
+        <button class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-400 text-white font-bold shadow-lg flex items-center gap-2" onclick="saveSectionModal()">
+          <i data-lucide="save" class="w-4 h-4"></i> Guardar Sección
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: EXPORTAR / MOVER ALUMNOS A SECCIÓN ======================== -->
+  <div class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" id="modal-export-students">
+    <div class="glass-card w-full max-w-2xl rounded-3xl border border-white/10 flex flex-col max-h-[88vh] shadow-2xl">
+      <div class="flex items-center justify-between p-6 border-b border-white/10 bg-gradient-to-r from-emerald-500/10 to-transparent rounded-t-3xl">
+        <div>
+          <h3 class="text-xl font-outfit font-bold text-white flex items-center gap-2">
+            <i data-lucide="user-plus" class="w-5 h-5 text-emerald-400"></i> Exportar alumnos a sección
+          </h3>
+          <p class="text-xs text-gray-400 mt-1">Destino: <strong id="export-target-section-name" class="text-emerald-300"></strong></p>
+        </div>
+        <button class="p-2 rounded-xl hover:bg-white/10 text-gray-400 transition-colors" onclick="closeModal('modal-export-students')"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 border-b border-white/10 flex flex-col gap-3">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <select id="export-source-filter" class="flex-1 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-400" onchange="renderExportStudentsList()"></select>
+          <input type="text" id="export-students-search" placeholder="Buscar alumno..." class="flex-1 bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-400" oninput="renderExportStudentsList()" />
+        </div>
+        <div class="p-3 rounded-xl bg-black/25 border border-white/10 flex flex-col gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <label for="export-start-module" class="text-xs font-semibold text-gray-300 shrink-0">Módulo de inicio para estos alumnos:</label>
+            <select id="export-start-module" class="flex-1 bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-brand-400" onchange="updateExportStartPreview()"></select>
+          </div>
+          <div id="export-start-preview" class="text-[11px] text-gray-400"></div>
+        </div>
+      </div>
+      <div class="px-5 py-2.5 bg-white/5 border-b border-white/5 flex items-center justify-between text-xs">
+        <label class="flex items-center gap-2 cursor-pointer text-gray-300 font-medium">
+          <input type="checkbox" id="export-select-all" class="w-4 h-4 rounded accent-brand-400" onchange="toggleExportSelectAllVisible(this.checked)" />
+          <span>Seleccionar todos los filtrados</span>
+        </label>
+        <span id="export-selected-count" class="font-bold text-emerald-300">0 seleccionados</span>
+      </div>
+      <div id="export-students-list" class="p-5 overflow-y-auto custom-scrollbar flex flex-col gap-2 flex-1 min-h-[220px]"></div>
+      <div class="p-5 border-t border-white/10 flex justify-end gap-3 bg-black/20 rounded-b-3xl">
+        <button class="px-5 py-2.5 rounded-xl text-gray-400 hover:bg-white/5 transition-colors font-medium" onclick="closeModal('modal-export-students')">Cancelar</button>
+        <button class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-400 text-white font-bold shadow-lg flex items-center gap-2" onclick="saveExportStudents()">
+          <i data-lucide="check-circle" class="w-4 h-4"></i> Guardar y mover alumnos
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: GUÍA INSTALACIÓN iOS (PWA) ======================== -->
+  <div class="modal-overlay hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" id="modal-ios-install">
+    <div class="glass-card w-full max-w-md rounded-3xl border border-white/10 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-outfit font-bold text-white flex items-center gap-2"><i data-lucide="smartphone" class="w-5 h-5 text-brand-400"></i> Instalar en iPhone / iPad</h3>
+        <button class="p-2 rounded-xl hover:bg-white/10 text-gray-400" onclick="closeModal('modal-ios-install')"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <ol class="text-sm text-gray-300 space-y-3 list-decimal ml-5 mb-5">
+        <li>Toca el botón <strong>Compartir</strong> <span class="text-brand-300">(ícono con flecha hacia arriba)</span> en la barra inferior de Safari.</li>
+        <li>Desliza hacia abajo y selecciona <strong>"Agregar a pantalla de inicio"</strong>.</li>
+        <li>Toca <strong>Agregar</strong> en la esquina superior derecha. ¡Listo!</li>
+      </ol>
+      <button class="w-full py-2.5 rounded-xl bg-brand-500 text-white font-bold text-sm" onclick="closeModal('modal-ios-install')">Entendido</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
