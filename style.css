@@ -3541,16 +3541,30 @@ body.exam-protected img {
     padding-top: 5.25rem !important;
   }
 
-  /* Pestaña Exámenes: oculta perfil, anuncios y material para foco directo en exámenes */
+  /* Pestaña Exámenes: oculta perfil, anuncios, lecciones y material para foco directo en exámenes */
   #view-student[data-mobile-tab="exams"] #student-profile-section,
   #view-student[data-mobile-tab="exams"] #announcements-section,
+  #view-student[data-mobile-tab="exams"] #lessons-section,
   #view-student[data-mobile-tab="exams"] #material-section {
     display: none !important;
+  }
+
+  /* Pestaña Lecciones: muestra solo el catálogo de lecciones */
+  #view-student[data-mobile-tab="lessons"] #student-profile-section,
+  #view-student[data-mobile-tab="lessons"] #announcements-section,
+  #view-student[data-mobile-tab="lessons"] #material-section,
+  #view-student[data-mobile-tab="lessons"] #student-exams-section {
+    display: none !important;
+  }
+
+  #view-student[data-mobile-tab="lessons"] #lessons-section {
+    display: block !important;
   }
 
   /* Pestaña Material: muestra solo el material de estudio en pantalla limpia */
   #view-student[data-mobile-tab="material"] #student-profile-section,
   #view-student[data-mobile-tab="material"] #announcements-section,
+  #view-student[data-mobile-tab="material"] #lessons-section,
   #view-student[data-mobile-tab="material"] #student-exams-section {
     display: none !important;
   }
@@ -3559,11 +3573,518 @@ body.exam-protected img {
     display: block !important;
   }
 
-  /* Pestaña Inicio: muestra perfil, vacaciones, anuncios y exámenes (material tiene su propia pestaña) */
+  /* Pestaña Inicio: muestra perfil, vacaciones, anuncios y exámenes (lecciones y material tienen su pestaña propia) */
+  #view-student[data-mobile-tab="home"] #lessons-section,
   #view-student[data-mobile-tab="home"] #material-section {
     display: none !important;
   }
 }
+
+/* ============================================================
+   EXAMAPP LESSON STUDIO IDE & INTERACTIVE LESSON COMPONENTS
+   ============================================================ */
+.lesson-studio-shell {
+  background: #0b0f19;
+  color: #f1f5f9;
+}
+
+.lesson-studio-header {
+  background: rgba(17, 22, 36, 0.96);
+  backdrop-filter: blur(18px);
+}
+
+.studio-snip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.studio-snip-btn:hover {
+  background: rgba(155, 135, 245, 0.2);
+  border-color: rgba(155, 135, 245, 0.45);
+  color: #ffffff;
+}
+
+.studio-snip-accent {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.32);
+  color: #7dd3fc;
+}
+
+.studio-mobile-frame {
+  max-width: 390px !important;
+  min-height: 700px;
+  padding: 1.25rem;
+  border-radius: 2rem;
+  border: 6px solid rgba(255, 255, 255, 0.14);
+  background: #1A1F2C;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Tipografía y elementos dentro de una lección */
+.lesson-prose {
+  color: #e2e8f0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+[data-theme="light"] .lesson-prose {
+  color: #1e293b;
+}
+
+.lesson-prose h1,
+.lesson-prose h2,
+.lesson-prose h3 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+}
+
+[data-theme="light"] .lesson-prose h1,
+[data-theme="light"] .lesson-prose h2,
+[data-theme="light"] .lesson-prose h3 {
+  color: #0f172a;
+}
+
+.lesson-prose h2 {
+  font-size: 1.45rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lesson-prose h3 {
+  font-size: 1.15rem;
+  color: #c4b5fd;
+}
+
+.lesson-prose p {
+  margin-bottom: 1rem;
+}
+
+.lesson-prose ul,
+.lesson-prose ol {
+  margin: 0.75rem 0 1.25rem 1.4rem;
+}
+
+.lesson-prose ul { list-style: disc; }
+.lesson-prose ol { list-style: decimal; }
+.lesson-prose li { margin-bottom: 0.35rem; }
+
+.lesson-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.88rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lesson-prose th {
+  background: rgba(155, 135, 245, 0.16);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+}
+
+.lesson-prose td {
+  padding: 0.65rem 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] .lesson-prose th {
+  background: rgba(126, 105, 171, 0.2);
+  color: #0f172a;
+}
+
+[data-theme="light"] .lesson-prose td {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+.lesson-prose code {
+  background: rgba(155, 135, 245, 0.14);
+  color: #d8b4fe;
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
+
+/* Tarjetas interactivas de lección */
+.lesson-card {
+  margin: 1.4rem 0;
+  padding: 1.1rem;
+  border-radius: 1.35rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="light"] .lesson-card {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(71, 85, 105, 0.22);
+}
+
+.lesson-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.lesson-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+[data-theme="light"] .lesson-card-badge { color: #0f172a; }
+
+.lesson-card-hint {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Callouts */
+.lesson-callout {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border-radius: 1.15rem;
+  border-left: 4px solid;
+}
+
+.lesson-callout-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.lesson-callout-body {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.lesson-callout-sky {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: #38bdf8;
+}
+.lesson-callout-sky .lesson-callout-head { color: #7dd3fc; }
+
+.lesson-callout-emerald {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: #10b981;
+}
+.lesson-callout-emerald .lesson-callout-head { color: #6ee7b7; }
+
+.lesson-callout-brand {
+  background: rgba(155, 135, 245, 0.12);
+  border-color: #9b87f5;
+}
+.lesson-callout-brand .lesson-callout-head { color: #c4b5fd; }
+
+.lesson-callout-amber {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: #f59e0b;
+}
+.lesson-callout-amber .lesson-callout-head { color: #fcd34d; }
+
+/* Pasos interactivos */
+.lesson-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.lesson-step-item {
+  border-radius: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.lesson-step-item.open {
+  border-color: rgba(155, 135, 245, 0.45);
+}
+
+.lesson-step-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.9rem;
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lesson-step-num {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: rgba(155, 135, 245, 0.22);
+  color: #c4b5fd;
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  shrink: 0;
+}
+
+.lesson-step-title {
+  flex: 1;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.lesson-step-chevron {
+  transition: transform 0.2s;
+  color: #94a3b8;
+}
+
+.lesson-step-item.open .lesson-step-chevron {
+  transform: rotate(180deg);
+}
+
+.lesson-step-body {
+  display: none;
+  padding: 0 0.95rem 0.85rem 3.3rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.lesson-step-item.open .lesson-step-body {
+  display: block;
+}
+
+[data-theme="light"] .lesson-step-item {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .lesson-step-body {
+  color: #334155;
+}
+
+/* Mini-Quiz interactivo */
+.lesson-quiz-question {
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin-bottom: 0.85rem;
+}
+
+.lesson-quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lesson-quiz-opt {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.95rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.lesson-quiz-opt:hover {
+  border-color: rgba(155, 135, 245, 0.5);
+  background: rgba(155, 135, 245, 0.1);
+}
+
+.lesson-quiz-letter {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.lesson-quiz-opt.correct {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10b981;
+  color: #a7f3d0;
+}
+
+.lesson-quiz-opt.wrong {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+.lesson-quiz-feedback {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.9rem;
+  font-size: 0.86rem;
+}
+
+.lesson-quiz-feedback.ok {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #a7f3d0;
+}
+
+.lesson-quiz-feedback.err {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fecaca;
+}
+
+/* Flashcards interactivas */
+.lesson-flashcards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.lesson-flashcard {
+  position: relative;
+  min-height: 118px;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(155, 135, 245, 0.25);
+  background: rgba(155, 135, 245, 0.08);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.lesson-flashcard.flipped {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.lesson-flashcard .lesson-fc-back { display: none; }
+.lesson-flashcard.flipped .lesson-fc-front { display: none; }
+.lesson-flashcard.flipped .lesson-fc-back { display: block; }
+
+.lesson-fc-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #c4b5fd;
+  margin-bottom: 0.4rem;
+}
+
+.lesson-flashcard.flipped .lesson-fc-tag {
+  color: #6ee7b7;
+}
+
+.lesson-fc-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* Gráficas 2D/3D, Mermaid, Video Drive y Widgets */
+.lesson-plot-viewport {
+  width: 100%;
+  height: 300px;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.lesson-plot-3d {
+  height: 340px;
+}
+
+.lesson-mermaid-box {
+  overflow-x: auto;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.9rem;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.lesson-mermaid-box svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.lesson-video-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #000;
+}
+
+.lesson-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.lesson-media-img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.lesson-widget-iframe {
+  width: 100%;
+  min-height: 220px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.9rem;
+  background: transparent;
+}
+
 
 
 

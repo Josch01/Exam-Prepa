@@ -6,25 +6,26 @@ import { LatexService } from '../core/LatexService.js';
 import { ModuleScheduleService } from '../core/ModuleScheduleService.js';
 
 export class StudentDashboard {
-  constructor({ store, api, ui, content }) {
+  constructor({ store, api, ui, content, lessons }) {
     this.store = store;
     this.api = api;
     this.ui = ui;
     this.content = content;
+    this.lessons = lessons;
     this.leaderboardScope = 'section'; // 'section' | 'global'
     this.cachedLeaderboardRows = [];
-    this.mobileTab = 'home';           // 'home' | 'exams' | 'material'
+    this.mobileTab = 'home';           // 'home' | 'exams' | 'lessons' | 'material'
   }
 
   setMobileTab(tab) {
-    const valid = ['home', 'exams', 'material'];
+    const valid = ['home', 'exams', 'lessons', 'material'];
     const next = valid.includes(tab) ? tab : 'home';
     this.mobileTab = next;
 
     const viewEl = document.getElementById('view-student');
     if (viewEl) viewEl.setAttribute('data-mobile-tab', next);
 
-    ['home', 'exams', 'material', 'quiz'].forEach(t => {
+    ['home', 'exams', 'lessons', 'material', 'quiz'].forEach(t => {
       document.getElementById(`sbn-${t}`)?.classList.toggle('active', t === next);
     });
 
@@ -47,8 +48,9 @@ export class StudentDashboard {
     const grid = document.getElementById('exams-grid');
     grid.innerHTML = '<div class="no-exams"><div class="no-exams-icon animate-spin"><i data-lucide="loader-2" class="w-12 h-12"></i></div><p>Cargando exámenes...</p></div>';
 
-    // Cargar material y anuncios en paralelo (no bloqueante)
+    // Cargar lecciones, material y anuncios en paralelo (no bloqueante)
     this.setMobileTab(this.mobileTab || 'home');
+    this.lessons?.renderCatalog();
     this.content.renderStudyMaterial();
     this.content.renderAnnouncements();
     this.ui.syncThemeIcons();

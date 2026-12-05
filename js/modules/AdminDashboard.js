@@ -6,7 +6,7 @@ import { LatexService } from '../core/LatexService.js';
 import { ModuleScheduleService } from '../core/ModuleScheduleService.js';
 
 export class AdminDashboard {
-  constructor({ store, api, ui, analytics, content, messaging, liveQuiz, settings }) {
+  constructor({ store, api, ui, analytics, content, messaging, liveQuiz, settings, lessonStudio }) {
     this.store = store;
     this.api = api;
     this.ui = ui;
@@ -15,6 +15,7 @@ export class AdminDashboard {
     this.messaging = messaging;
     this.liveQuiz = liveQuiz;
     this.settings = settings;
+    this.lessonStudio = lessonStudio;
   }
 
   async render() {
@@ -88,6 +89,7 @@ export class AdminDashboard {
     if (name === 'overview') this.analytics.render();
     if (name === 'live') this.liveQuiz.initPanel();
     if (name === 'settings' && this.settings) this.settings.renderPanel();
+    if (name === 'lessons' && this.lessonStudio) this.lessonStudio.renderPanel();
   }
 
   toggleSidebarGroup() {

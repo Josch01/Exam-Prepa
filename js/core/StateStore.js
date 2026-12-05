@@ -20,6 +20,7 @@ export class StateStore {
     this.cachedTeachers = [];
     this.cachedSections = [];
     this.cachedVacations = [];
+    this.cachedLessons = [];
     this.moduleSchedule = [...DEFAULT_MODULE_SCHEDULE];
     this.studentSectionInfo = null; // { section, progress, activeVacation, upcomingVacation } para vista alumno
   }
@@ -48,6 +49,7 @@ export class StateStore {
     this.cachedTeachers = [];
     this.cachedSections = [];
     this.cachedVacations = [];
+    this.cachedLessons = [];
     this.studentSectionInfo = null;
     sessionStorage.removeItem('examapp_token');
     localStorage.removeItem('currentUser');

@@ -399,6 +399,9 @@
                 <i data-lucide="download" class="w-4 h-4"></i>
                 <span class="hidden sm:inline">Instalar App</span>
               </button>
+              <button type="button" class="md:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95 relative" onclick="openComposeModal()" title="Enviar mensaje al profesor">
+                <i data-lucide="message-circle" class="w-4 h-4 text-brand-300"></i>
+              </button>
               <div class="flex items-center gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/5 border border-white/10 glass-panel">
                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-xs sm:text-sm font-bold shadow-inner" id="student-avatar-sm"></div>
                 <span class="text-sm font-medium mr-1 hidden sm:block" id="student-name-sm">Alumno</span>
@@ -484,6 +487,17 @@
         <!-- Anuncios -->
         <div id="announcements-section" class="mb-8 md:mb-12"></div>
 
+        <!-- Lecciones interactivas -->
+        <div id="lessons-section" style="display:none;" class="mb-8 md:mb-12">
+          <div class="mb-5">
+            <h2 class="text-xl sm:text-2xl font-outfit font-bold flex items-center gap-2">
+              <i data-lucide="book-marked" class="w-5 h-5 sm:w-6 sm:h-6 text-brand-400"></i> Lecciones Interactivas
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-1">Estudia paso a paso tu módulo actual y anteriores con gráficas, mapas y práctica.</p>
+          </div>
+          <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
+        </div>
+
         <!-- Material de estudio -->
         <div id="material-section" style="display:none;" class="mb-8 md:mb-12">
           <div class="mb-5">
@@ -511,7 +525,7 @@
         </div>
       </div>
 
-      <!-- Barra de navegación inferior fija para celular (solo en vista alumno; oculta en exámenes) -->
+      <!-- Barra de navegación inferior fija para celular (solo en vista alumno; oculta en exámenes y lector de lecciones) -->
       <nav id="student-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 student-bottom-nav" aria-label="Navegación móvil alumno">
         <div class="student-bottom-nav-inner">
           <button type="button" class="sbn-item active" id="sbn-home" onclick="setStudentMobileTab('home')">
@@ -522,6 +536,10 @@
             <span class="sbn-icon"><i data-lucide="book-open" class="w-5 h-5"></i></span>
             <span class="sbn-label">Exámenes</span>
           </button>
+          <button type="button" class="sbn-item" id="sbn-lessons" onclick="setStudentMobileTab('lessons')">
+            <span class="sbn-icon"><i data-lucide="book-marked" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Lecciones</span>
+          </button>
           <button type="button" class="sbn-item" id="sbn-material" onclick="setStudentMobileTab('material')">
             <span class="sbn-icon"><i data-lucide="folder-open" class="w-5 h-5"></i></span>
             <span class="sbn-label">Material</span>
@@ -530,12 +548,46 @@
             <span class="sbn-icon"><i data-lucide="zap" class="w-5 h-5"></i></span>
             <span class="sbn-label">Quiz</span>
           </button>
-          <button type="button" class="sbn-item" id="sbn-msg" onclick="openComposeModal()">
-            <span class="sbn-icon"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
-            <span class="sbn-label">Mensaje</span>
-          </button>
         </div>
       </nav>
+    </div>
+
+    <!-- ======================== VISTA: LECTOR DE LECCIÓN INTERACTIVA (FULLSCREEN SIN BARRA INFERIOR) ======================== -->
+    <div class="view hidden w-full" id="view-lesson-reader">
+      <nav class="fixed top-0 w-full z-40 glass-header border-b border-white/10">
+        <div class="max-w-4xl mx-auto px-3 sm:px-6">
+          <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
+            <button type="button" onclick="closeStudentLessonReader()" class="flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors shrink-0 px-2 py-1.5 rounded-xl hover:bg-white/5 text-xs sm:text-sm font-medium">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+              <span>Lecciones</span>
+            </button>
+            <div class="flex-1 text-center min-w-0 px-1">
+              <span id="lesson-reader-meta" class="font-outfit font-bold text-xs sm:text-sm tracking-wide text-brand-300 truncate block">Módulo • Unidad</span>
+            </div>
+            <button type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all text-gray-400 hover:text-white shrink-0" onclick="toggleTheme()" title="Cambiar tema">
+              <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 theme-toggle-icon"></i>
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-1 bg-white/5">
+          <div id="lesson-reading-progress" class="h-full bg-gradient-to-r from-brand-500 via-accent-pink to-accent-blue transition-all duration-150" style="width:0%"></div>
+        </div>
+      </nav>
+
+      <article class="relative z-10 pt-22 sm:pt-26 pb-16 px-4 sm:px-6 max-w-4xl mx-auto w-full">
+        <header class="mb-6 sm:mb-8">
+          <h1 id="lesson-reader-title" class="font-outfit text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight"></h1>
+        </header>
+
+        <div id="lesson-reader-body" class="w-full"></div>
+
+        <footer class="mt-10 pt-6 border-t border-white/10 flex flex-col gap-5">
+          <div class="flex justify-center">
+            <button type="button" id="btn-toggle-lesson-read" onclick="toggleMarkLessonRead()"></button>
+          </div>
+          <div id="lesson-reader-nav" class="flex items-center justify-between gap-3"></div>
+        </footer>
+      </article>
     </div>
 
     <!-- ======================== MODAL: QUIZ EN VIVO (alumno) ======================== -->
@@ -805,6 +857,7 @@
                 <div id="drop-gest" class="hidden absolute right-0 mt-3 w-52 bg-gray-900 border border-white/10 rounded-2xl shadow-xl overflow-hidden z-50">
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('students'); toggleDropdown('drop-gest')"><i data-lucide="users" class="w-4 h-4 text-gray-400"></i> Alumnos</button>
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('exams'); toggleDropdown('drop-gest')"><i data-lucide="file-text" class="w-4 h-4 text-gray-400"></i> Exámenes</button>
+                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm text-sky-300 font-semibold" onclick="showPanel('lessons'); toggleDropdown('drop-gest')"><i data-lucide="book-marked" class="w-4 h-4 text-sky-400"></i> Lecciones Studio</button>
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('material'); toggleDropdown('drop-gest')"><i data-lucide="book-open" class="w-4 h-4 text-gray-400"></i> Material</button>
                   <div class="border-t border-white/10 my-1"></div>
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('announcements'); toggleDropdown('drop-gest')"><i data-lucide="megaphone" class="w-4 h-4 text-gray-400"></i> Anuncios</button>
@@ -1037,6 +1090,48 @@
                   </tr>
                 </thead>
                 <tbody id="exams-tbody" class="divide-y divide-white/5 text-gray-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel: Lecciones (Profesor) -->
+        <div class="admin-panel hidden w-full fade-in" id="panel-lessons">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+            <div>
+              <h1 class="text-3xl font-outfit font-bold flex items-center gap-3">
+                <i data-lucide="book-marked" class="w-8 h-8 text-sky-400"></i> Lecciones Interactivas
+              </h1>
+              <p class="text-gray-400 text-sm mt-1">Crea lecciones completas con IA (NotebookLM / Gemini), gráficas 2D y 3D, mapas conceptuales, videos de Drive y mini-quizzes.</p>
+            </div>
+            <button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-sky-500 hover:from-brand-500 hover:to-sky-400 text-white font-bold shadow-lg shadow-brand-400/20 transition-all flex items-center gap-2 shrink-0" onclick="openNewLessonStudio()">
+              <i data-lucide="code-2" class="w-4 h-4"></i> Nueva Lección en Studio
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 mb-6 p-4 glass-panel rounded-2xl items-center">
+            <div class="relative flex-1 w-full">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4"></i>
+              <input type="text" id="filter-lessons-search" placeholder="Buscar lección por título o unidad..." class="w-full bg-black/40 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-400" oninput="applyLessonsFilter()" />
+            </div>
+            <select id="filter-lessons-module" class="w-full sm:w-56 bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-400" onchange="applyLessonsFilter()">
+              <option value="">Todos los módulos</option>
+            </select>
+          </div>
+
+          <div class="glass-card rounded-2xl border border-white/10 overflow-hidden">
+            <div class="overflow-x-auto w-full">
+              <table class="w-full text-left text-sm whitespace-nowrap admin-tailwind-table">
+                <thead class="bg-white/5 text-gray-400 text-xs uppercase tracking-wider">
+                  <tr>
+                    <th class="px-6 py-4 font-semibold">Módulo</th>
+                    <th class="px-6 py-4 font-semibold">Unidad</th>
+                    <th class="px-6 py-4 font-semibold w-full">Título y Recursos</th>
+                    <th class="px-6 py-4 font-semibold text-center">Estado</th>
+                    <th class="px-6 py-4 font-semibold text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="lessons-tbody" class="divide-y divide-white/5 text-gray-200"></tbody>
               </table>
             </div>
           </div>
@@ -1990,6 +2085,137 @@
         <li>Toca <strong>Agregar</strong> en la esquina superior derecha. ¡Listo!</li>
       </ol>
       <button class="w-full py-2.5 rounded-xl bg-brand-500 text-white font-bold text-sm" onclick="closeModal('modal-ios-install')">Entendido</button>
+    </div>
+  </div>
+
+  <!-- ======================== FULLSCREEN: EXAMAPP LESSON STUDIO IDE ======================== -->
+  <div id="lesson-studio-container" class="hidden fixed inset-0 z-[1150] lesson-studio-shell flex flex-col">
+    <!-- Barra superior del IDE -->
+    <header class="lesson-studio-header flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 border-b border-white/10">
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap min-w-0">
+        <button type="button" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 text-xs font-bold inline-flex items-center gap-1.5" onclick="closeLessonStudio()">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Salir
+        </button>
+        <span class="font-outfit font-bold text-base text-white hidden sm:inline-flex items-center gap-1.5">
+          <i data-lucide="code-2" class="w-4 h-4 text-brand-400"></i> Lecciones Studio
+        </span>
+        <select id="studio-lesson-module" class="bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-brand-400"></select>
+        <input type="text" id="studio-lesson-unit" placeholder="Unidad 1" class="w-24 sm:w-28 bg-black/40 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-400" />
+        <input type="text" id="studio-lesson-title" placeholder="Título de la lección..." class="w-44 sm:w-64 bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 text-xs font-semibold text-white placeholder-gray-500 focus:outline-none focus:border-brand-400" />
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <label class="inline-flex items-center gap-1.5 text-xs text-gray-300 cursor-pointer px-2 py-1 rounded-lg bg-white/5 border border-white/10">
+          <input type="checkbox" id="studio-lesson-published" checked class="w-3.5 h-3.5 accent-emerald-400" />
+          <span>Publicada</span>
+        </label>
+
+        <!-- Prompt Maestro IA Dropdown -->
+        <div class="relative">
+          <button type="button" id="studio-prompt-btn" class="px-3 py-1.5 rounded-xl bg-brand-500/20 hover:bg-brand-500/30 border border-brand-400/40 text-brand-200 text-xs font-bold inline-flex items-center gap-1.5 transition-all" onclick="toggleStudioPromptMenu(event)">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-300"></i>
+            <span>Prompt Maestro IA</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+          </button>
+          <div id="studio-prompt-menu" class="hidden absolute right-0 mt-2 w-60 bg-[#121725] border border-white/15 rounded-2xl shadow-2xl overflow-hidden z-50">
+            <div class="px-3.5 py-2 text-[10px] uppercase tracking-wider font-bold text-gray-400 border-b border-white/10">Copiar para NotebookLM / Gemini</div>
+            <button type="button" class="w-full text-left px-3.5 py-2.5 text-xs text-gray-200 hover:bg-white/10 flex items-center gap-2" onclick="copyStudioMasterPrompt('exactas')"><i data-lucide="sigma" class="w-3.5 h-3.5 text-brand-400"></i> Matemáticas y Física (2D/3D)</button>
+            <button type="button" class="w-full text-left px-3.5 py-2.5 text-xs text-gray-200 hover:bg-white/10 flex items-center gap-2" onclick="copyStudioMasterPrompt('ciencias')"><i data-lucide="flask-conical" class="w-3.5 h-3.5 text-emerald-400"></i> Química y Biología</button>
+            <button type="button" class="w-full text-left px-3.5 py-2.5 text-xs text-gray-200 hover:bg-white/10 flex items-center gap-2" onclick="copyStudioMasterPrompt('humanidades')"><i data-lucide="git-branch" class="w-3.5 h-3.5 text-sky-400"></i> Historia y Humanidades</button>
+            <button type="button" class="w-full text-left px-3.5 py-2.5 text-xs text-gray-200 hover:bg-white/10 flex items-center gap-2" onclick="copyStudioMasterPrompt('ingles')"><i data-lucide="languages" class="w-3.5 h-3.5 text-pink-400"></i> Inglés y Lenguaje</button>
+            <button type="button" class="w-full text-left px-3.5 py-2.5 text-xs text-gray-200 hover:bg-white/10 flex items-center gap-2 border-t border-white/10" onclick="copyStudioMasterPrompt('general')"><i data-lucide="book-open" class="w-3.5 h-3.5 text-gray-300"></i> General (Cualquier materia)</button>
+          </div>
+        </div>
+
+        <!-- Toggle Vista PC / Celular -->
+        <div class="hidden md:flex items-center bg-black/30 border border-white/10 rounded-xl p-0.5">
+          <button type="button" id="studio-prev-desktop" class="p-1.5 rounded-lg text-gray-300 transition-colors" onclick="setStudioPreviewDevice('desktop')" title="Vista escritorio">
+            <i data-lucide="monitor" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="studio-prev-mobile" class="p-1.5 rounded-lg text-gray-300 transition-colors" onclick="setStudioPreviewDevice('mobile')" title="Vista celular">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <button type="button" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-400 hover:from-emerald-500 hover:to-emerald-300 text-white text-xs font-bold shadow-lg inline-flex items-center gap-1.5" onclick="saveStudioLesson()">
+          <i data-lucide="save" class="w-3.5 h-3.5"></i> Guardar y Publicar
+        </button>
+      </div>
+    </header>
+
+    <!-- Espacio dividido: Editor izquierda / Preview vivo derecha -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 min-h-0 overflow-hidden">
+      <!-- Panel Izquierdo: Código -->
+      <div class="flex flex-col min-h-0 border-r border-white/10 bg-[#0d111b]">
+        <!-- Barra de Snippets SVG -->
+        <div class="flex items-center gap-1.5 px-3 py-2 border-b border-white/10 overflow-x-auto custom-scrollbar shrink-0 bg-black/25">
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('table')"><i data-lucide="table" class="w-3.5 h-3.5"></i> Tabla</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('steps')"><i data-lucide="list-ordered" class="w-3.5 h-3.5"></i> Pasos</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('realworld')"><i data-lucide="globe" class="w-3.5 h-3.5"></i> Caso Real</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('graph2d')"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i> 2D</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('graph3d')"><i data-lucide="box" class="w-3.5 h-3.5"></i> 3D</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('mermaid')"><i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Mapa</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('mindmap')"><i data-lucide="network" class="w-3.5 h-3.5"></i> Mental</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('timeline')"><i data-lucide="history" class="w-3.5 h-3.5"></i> Tiempo</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('quiz')"><i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Quiz</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('flashcards')"><i data-lucide="layers" class="w-3.5 h-3.5"></i> Flashcards</button>
+          <button type="button" class="studio-snip-btn studio-snip-accent" onclick="openStudioDriveMediaModal()"><i data-lucide="hard-drive" class="w-3.5 h-3.5"></i> Drive / Video</button>
+          <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('widget')"><i data-lucide="cpu" class="w-3.5 h-3.5"></i> Widget HTML</button>
+        </div>
+
+        <div class="flex flex-1 min-h-0 relative">
+          <div id="studio-line-numbers" class="w-11 py-4 px-2 text-right font-mono text-xs leading-6 text-gray-600 bg-black/30 select-none overflow-hidden shrink-0">1</div>
+          <textarea id="studio-code-input" class="flex-1 w-full h-full bg-transparent text-gray-100 font-mono text-[13px] leading-6 p-4 resize-none focus:outline-none custom-scrollbar" spellcheck="false" placeholder="Pega aquí la lección generada por Google NotebookLM o escribe usando Markdown + LaTeX + bloques :::..." oninput="studioOnInput()" onscroll="studioOnScroll()"></textarea>
+        </div>
+      </div>
+
+      <!-- Panel Derecho: Vista Previa en Vivo -->
+      <div class="flex flex-col min-h-0 bg-[#141927]">
+        <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 bg-black/20 shrink-0">
+          <span class="text-xs font-bold text-gray-200 inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5 text-sky-400"></i> Vista Previa en Vivo</span>
+          <span class="text-[11px] text-emerald-400 font-medium inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Interactivo</span>
+        </div>
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 flex justify-center">
+          <div id="studio-preview-frame" class="w-full max-w-3xl transition-all duration-300">
+            <div id="studio-preview-area"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: INSERTAR FOTO / VIDEO DE GOOGLE DRIVE O YOUTUBE ======================== -->
+  <div class="modal-overlay hidden fixed inset-0 z-[1250] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" id="modal-studio-media">
+    <div class="glass-card w-full max-w-lg rounded-3xl border border-white/10 flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between p-5 border-b border-white/10">
+        <h3 class="text-lg font-outfit font-bold text-white flex items-center gap-2"><i data-lucide="hard-drive" class="w-5 h-5 text-sky-400"></i> Insertar Foto o Video (Drive / YouTube)</h3>
+        <button type="button" class="p-2 rounded-xl hover:bg-white/10 text-gray-400" onclick="closeModal('modal-studio-media')"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 flex flex-col gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1.5">Tipo de archivo</label>
+          <select id="studio-media-type" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-400" onchange="previewStudioDriveMedia()">
+            <option value="image">Foto / Imagen (Google Drive o enlace directo)</option>
+            <option value="video">Video (Google Drive o YouTube)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1.5">Título o pie de foto</label>
+          <input type="text" id="studio-media-title" placeholder="Ej: Diagrama de fuerzas / Explicación en video" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1.5">Enlace (copia directo desde Google Drive o YouTube) *</label>
+          <input type="url" id="studio-media-url" placeholder="https://drive.google.com/file/d/.../view" class="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-brand-400" oninput="previewStudioDriveMedia()" />
+          <p id="studio-media-preview-hint" class="text-[11px] text-sky-300 mt-1.5 break-all"></p>
+          <p class="text-[11px] text-gray-400 mt-1">Asegúrate de que en Google Drive el archivo tenga permiso <strong>"Cualquier persona con el enlace"</strong>.</p>
+        </div>
+      </div>
+      <div class="p-5 border-t border-white/10 flex justify-end gap-2 bg-black/20 rounded-b-3xl">
+        <button type="button" class="px-4 py-2 rounded-xl text-gray-400 hover:bg-white/5 text-sm font-medium" onclick="closeModal('modal-studio-media')">Cancelar</button>
+        <button type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-brand-500 text-white font-bold text-sm inline-flex items-center gap-1.5" onclick="insertStudioDriveMedia()">
+          <i data-lucide="plus" class="w-4 h-4"></i> Insertar bloque
+        </button>
+      </div>
     </div>
   </div>
 

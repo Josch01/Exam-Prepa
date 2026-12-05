@@ -440,6 +440,93 @@ export class ApiService {
         return data;
       }
 
+      // === LESSONS ===
+      if (endpoint === '/api/lessons' && method === 'GET') {
+        let q = this.supabase
+          .from('lessons')
+          .select('*')
+          .order('sort_order', { ascending: true })
+          .order('created_at', { ascending: true });
+        if (isStudent) q = q.eq('published', true);
+        const { data, error } = await q;
+        if (error) throw error;
+        const allLessons = data || [];
+        if (!isStudent) {
+          this.store.cachedLessons = allLessons;
+          return allLessons;
+        }
+
+        // Alumno: visibles mientras cursa el módulo + módulos cursados + módulos de exámenes permitidos manualmente
+        const { data: profile } = await this.supabase
+          .from('profiles')
+          .select('allowed_exams, section, start_module, section_joined_at')
+          .eq('email', email)
+          .single();
+        const allowed = profile?.allowed_exams || this.store.currentUser?.allowedExams || [];
+        const freshSection = profile?.section || this.store.currentUser?.section || '';
+
+        const [{ section: secObj, schedule, vacations }, { data: exams }] = await Promise.all([
+          this._resolveStudentSectionContext(freshSection),
+          this.supabase.from('exams').select('id, title')
+        ]);
+
+        const allowedModNums = new Set(
+          (exams || [])
+            .filter(e => allowed.includes(e.id))
+            .map(e => ModuleScheduleService.extractModuleNumber(e.title))
+            .filter(n => n !== null)
+        );
+
+        const filtered = allLessons.filter(l => {
+          const modNum = parseInt(String(l.module_id || ''), 10);
+          if (Number.isNaN(modNum)) return true;
+          return allowedModNums.has(modNum) ||
+            ModuleScheduleService.isMaterialAutoUnlocked(`Módulo ${modNum}`, secObj, schedule, profile, new Date(), vacations);
+        });
+        this.store.cachedLessons = filtered;
+        return filtered;
+      }
+
+      if (endpoint === '/api/lessons' && method === 'POST') {
+        const modNum = String(body.module_id || '1').trim();
+        const slug = String(body.unit || 'unidad').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const id = `lesson-${modNum}-${slug}-${Date.now()}`;
+        const payload = {
+          id,
+          module_id: modNum,
+          unit: body.unit || 'Unidad 1',
+          title: body.title,
+          latex_content: body.latex_content || '',
+          html_content: body.html_content || '',
+          content_format: body.content_format || 'studio',
+          published: body.published !== false,
+          sort_order: Number(body.sort_order) || 0,
+          author_email: email || '',
+          updated_at: new Date().toISOString()
+        };
+        const { data, error } = await this.supabase.from('lessons').insert(payload).select().single();
+        if (error) throw error;
+        return data;
+      }
+
+      if (endpoint.startsWith('/api/lessons/') && method === 'PUT') {
+        const id = decodeURIComponent(endpoint.split('/')[3]);
+        const payload = {
+          ...body,
+          updated_at: new Date().toISOString()
+        };
+        const { data, error } = await this.supabase.from('lessons').update(payload).eq('id', id).select().single();
+        if (error) throw error;
+        return data;
+      }
+
+      if (endpoint.startsWith('/api/lessons/') && method === 'DELETE') {
+        const id = decodeURIComponent(endpoint.split('/')[3]);
+        const { error } = await this.supabase.from('lessons').delete().eq('id', id);
+        if (error) throw error;
+        return { ok: true };
+      }
+
       // === MATERIAL ===
       if (endpoint === '/api/material' && method === 'GET') {
         const { data } = await this.supabase.from('material').select('*').order('sort_order', { ascending: true });

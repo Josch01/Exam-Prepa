@@ -19,6 +19,8 @@ import { LiveQuizManager } from './modules/LiveQuizManager.js';
 import { AdminDashboard } from './modules/AdminDashboard.js';
 import { ExamEditorManager } from './modules/ExamEditorManager.js';
 import { SettingsManager } from './modules/SettingsManager.js';
+import { LessonStudioManager } from './modules/LessonStudioManager.js';
+import { StudentLessonsManager } from './modules/StudentLessonsManager.js';
 
 export class ExamApp {
   constructor() {
@@ -36,11 +38,24 @@ export class ExamApp {
       ui: this.ui
     });
 
+    this.studentLessons = new StudentLessonsManager({
+      store: this.store,
+      api: this.api,
+      ui: this.ui
+    });
+
+    this.lessonStudio = new LessonStudioManager({
+      store: this.store,
+      api: this.api,
+      ui: this.ui
+    });
+
     this.student = new StudentDashboard({
       store: this.store,
       api: this.api,
       ui: this.ui,
-      content: this.content
+      content: this.content,
+      lessons: this.studentLessons
     });
 
     this.examEngine = new ExamEngine({
@@ -86,7 +101,8 @@ export class ExamApp {
       content: this.content,
       messaging: this.messaging,
       liveQuiz: this.liveQuiz,
-      settings: this.settings
+      settings: this.settings,
+      lessonStudio: this.lessonStudio
     });
 
     this.editor = new ExamEditorManager({
@@ -172,7 +188,7 @@ export class ExamApp {
       changePassword: () => this.auth.changePassword(),
       logout: () => this.auth.logout(),
 
-      // Vista Alumno
+      // Vista Alumno y Lecciones del alumno
       toggleExamGroup: (gIdx) => this.student.toggleExamGroup(gIdx),
       setStudentMobileTab: (tab) => this.student.setMobileTab(tab),
       openMobileLiveQuizTab: () => this.liveQuiz.showStudentLiveSection(),
@@ -180,6 +196,27 @@ export class ExamApp {
       openHistoryModal: () => this.student.openHistoryModal(),
       openLeaderboardModal: () => this.student.openLeaderboardModal(),
       setLeaderboardScope: (scope) => this.student.setLeaderboardScope(scope),
+      toggleLessonModuleGroup: (gIdx) => this.studentLessons.toggleModuleGroup(gIdx),
+      openStudentLesson: (id) => this.studentLessons.openLesson(id),
+      closeStudentLessonReader: () => this.studentLessons.closeLessonReader(),
+      toggleMarkLessonRead: () => this.studentLessons.toggleMarkAsRead(),
+
+      // Lecciones Studio (Profesor)
+      applyLessonsFilter: () => this.lessonStudio.applyFilter(),
+      openNewLessonStudio: () => this.lessonStudio.openNewLessonStudio(),
+      openEditLessonStudio: (id) => this.lessonStudio.openEditLessonStudio(id),
+      closeLessonStudio: () => this.lessonStudio.closeStudio(),
+      setStudioPreviewDevice: (mode) => this.lessonStudio.setPreviewDevice(mode),
+      studioOnInput: () => this.lessonStudio.onInput(),
+      studioOnScroll: () => this.lessonStudio.onScroll(),
+      studioInsertSnippet: (key) => this.lessonStudio.insertSnippet(key),
+      openStudioDriveMediaModal: () => this.lessonStudio.openDriveMediaModal(),
+      previewStudioDriveMedia: () => this.lessonStudio.previewDriveMediaConversion(),
+      insertStudioDriveMedia: () => this.lessonStudio.insertDriveMediaBlock(),
+      toggleStudioPromptMenu: (e) => this.lessonStudio.togglePromptMenu(e),
+      copyStudioMasterPrompt: (area) => this.lessonStudio.copyMasterPrompt(area),
+      saveStudioLesson: () => this.lessonStudio.saveLesson(),
+      deleteLesson: (id) => this.lessonStudio.deleteLesson(id),
 
       // Motor de Examen
       startExam: (examId) => this.examEngine.startExam(examId),
@@ -304,6 +341,15 @@ export class ExamApp {
     this.auth.initListeners();
     this.editor.initListeners();
     this.pwa.init();
+
+    // Cerrar menú de Prompt Maestro del Lesson Studio al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('studio-prompt-menu');
+      const btn = document.getElementById('studio-prompt-btn');
+      if (menu && !menu.contains(e.target) && btn && !btn.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
 
     if (typeof window.AOS !== 'undefined') {
       window.AOS.init({ once: true, duration: 800 });
