@@ -125,13 +125,31 @@ export class ExamSecurityGuard {
       return false;
     };
 
+    this.boundHandlers.touchstart = (e) => {
+      if (e.touches && e.touches.length >= 3) {
+        e.preventDefault();
+        this._showCurtain('Gesto de captura (3 dedos) detectado');
+      }
+    };
+
+    this.boundHandlers.touchmove = (e) => {
+      if (e.touches && e.touches.length >= 3) {
+        e.preventDefault();
+        this._showCurtain('Gesto de captura (3 dedos) detectado');
+      }
+    };
+
     this.boundHandlers.keydown = (e) => {
       const key = (e.key || '').toLowerCase();
       const ctrlOrMeta = e.ctrlKey || e.metaKey;
+      const isVolumeOrPowerKey =
+        ['audiovolumedown', 'volumedown', 'audiovolumeup', 'volumeup', 'power', 'snapshot', 'sysrq'].includes(key) ||
+        [174, 175, 182, 183].includes(e.keyCode);
 
-      // PrintScreen / Snipping shortcuts / macOS screenshots
+      // PrintScreen / Snipping shortcuts / macOS screenshots / Volume+Power keys (cuando el navegador los expone)
       if (
         e.key === 'PrintScreen' ||
+        isVolumeOrPowerKey ||
         (e.metaKey && e.shiftKey && ['3', '4', '5', 's'].includes(key)) ||
         (ctrlOrMeta && ['p', 's', 'c', 'x', 'u'].includes(key)) ||
         e.key === 'F12' ||
@@ -142,13 +160,19 @@ export class ExamSecurityGuard {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText('').catch(() => {});
         }
-        this._showCurtain('Captura o copia bloqueada durante el examen');
+        this._showCurtain(isVolumeOrPowerKey
+          ? 'Intento de captura con botones físicos detectado'
+          : 'Captura o copia bloqueada durante el examen');
         return false;
       }
     };
 
     this.boundHandlers.keyup = (e) => {
-      if (e.key === 'PrintScreen') {
+      const key = (e.key || '').toLowerCase();
+      if (
+        e.key === 'PrintScreen' ||
+        ['audiovolumedown', 'volumedown', 'power', 'snapshot', 'sysrq'].includes(key)
+      ) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText('').catch(() => {});
         }
@@ -162,6 +186,8 @@ export class ExamSecurityGuard {
     document.addEventListener('copy', this.boundHandlers.copy);
     document.addEventListener('cut', this.boundHandlers.copy);
     document.addEventListener('dragstart', this.boundHandlers.dragstart);
+    document.addEventListener('touchstart', this.boundHandlers.touchstart, { passive: false, capture: true });
+    document.addEventListener('touchmove', this.boundHandlers.touchmove, { passive: false, capture: true });
     document.addEventListener('keydown', this.boundHandlers.keydown, true);
     document.addEventListener('keyup', this.boundHandlers.keyup, true);
   }
@@ -173,6 +199,8 @@ export class ExamSecurityGuard {
     document.removeEventListener('copy', this.boundHandlers.copy);
     document.removeEventListener('cut', this.boundHandlers.copy);
     document.removeEventListener('dragstart', this.boundHandlers.dragstart);
+    document.removeEventListener('touchstart', this.boundHandlers.touchstart, { capture: true });
+    document.removeEventListener('touchmove', this.boundHandlers.touchmove, { capture: true });
     document.removeEventListener('keydown', this.boundHandlers.keydown, true);
     document.removeEventListener('keyup', this.boundHandlers.keyup, true);
   }
