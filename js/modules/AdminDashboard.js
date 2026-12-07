@@ -572,7 +572,7 @@ export class AdminDashboard {
     }
 
     if (startModSelect) {
-      const schedule = this.store.moduleSchedule || [];
+      const schedule = ModuleScheduleService.sortByCycleOrder(this.store.moduleSchedule || []);
       startModSelect.innerHTML =
         '<option value="">Automático (módulo actual de la sección)</option>' +
         schedule.map(m =>

@@ -1,20 +1,22 @@
 // ============================================================
-//  ModuleScheduleService — Calendario cíclico 1→22→1, vacaciones y apertura al finalizar módulo
+//  ModuleScheduleService — Calendario cíclico oficial (1→4→6→11→13→22→5→12→1), vacaciones y apertura al finalizar módulo
 // ============================================================
+
+export const MODULE_CYCLE_ORDER = [
+  1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 5, 12
+];
 
 export const DEFAULT_MODULE_SCHEDULE = [
   { module_number: 1, title: 'Módulo 1', weeks: 3 },
   { module_number: 2, title: 'Módulo 2', weeks: 3 },
   { module_number: 3, title: 'Módulo 3', weeks: 5 },
   { module_number: 4, title: 'Módulo 4', weeks: 3 },
-  { module_number: 5, title: 'Módulo 5', weeks: 5 },
   { module_number: 6, title: 'Módulo 6', weeks: 3 },
   { module_number: 7, title: 'Módulo 7', weeks: 3 },
   { module_number: 8, title: 'Módulo 8', weeks: 4 },
   { module_number: 9, title: 'Módulo 9', weeks: 4 },
   { module_number: 10, title: 'Módulo 10', weeks: 3 },
   { module_number: 11, title: 'Módulo 11', weeks: 5 },
-  { module_number: 12, title: 'Módulo 12', weeks: 4 },
   { module_number: 13, title: 'Módulo 13', weeks: 3 },
   { module_number: 14, title: 'Módulo 14', weeks: 3 },
   { module_number: 15, title: 'Módulo 15', weeks: 5 },
@@ -24,7 +26,9 @@ export const DEFAULT_MODULE_SCHEDULE = [
   { module_number: 19, title: 'Módulo 19', weeks: 5 },
   { module_number: 20, title: 'Módulo 20', weeks: 4 },
   { module_number: 21, title: 'Módulo 21', weeks: 3 },
-  { module_number: 22, title: 'Módulo 22', weeks: 3 }
+  { module_number: 22, title: 'Módulo 22', weeks: 3 },
+  { module_number: 5, title: 'Módulo 5', weeks: 5 },
+  { module_number: 12, title: 'Módulo 12', weeks: 4 }
 ];
 
 const MS_PER_DAY = 86400000;
@@ -66,11 +70,37 @@ export class ModuleScheduleService {
     return Math.max(...list.map(m => Number(m.module_number) || 1), 22);
   }
 
+  static getCycleOrder(scheduleList = null) {
+    const base = [...MODULE_CYCLE_ORDER];
+    if (Array.isArray(scheduleList) && scheduleList.length) {
+      const seen = new Set(base);
+      const extras = scheduleList
+        .map(m => Number(m.module_number))
+        .filter(n => Number.isFinite(n) && n >= 1 && !seen.has(n))
+        .sort((a, b) => a - b);
+      return [...base, ...extras];
+    }
+    return base;
+  }
+
+  static sortByCycleOrder(scheduleList) {
+    const list = (Array.isArray(scheduleList) && scheduleList.length)
+      ? scheduleList
+      : DEFAULT_MODULE_SCHEDULE;
+    const order = this.getCycleOrder(list);
+    const posMap = new Map(order.map((num, idx) => [num, idx]));
+    return [...list].sort((a, b) => {
+      const pa = posMap.has(Number(a.module_number)) ? posMap.get(Number(a.module_number)) : 999 + Number(a.module_number);
+      const pb = posMap.has(Number(b.module_number)) ? posMap.get(Number(b.module_number)) : 999 + Number(b.module_number);
+      return pa - pb;
+    });
+  }
+
   static getTotalCycleWeeks(scheduleList) {
     const weeksMap = this.buildWeeksMap(scheduleList);
-    const maxMod = this.getMaxModule(scheduleList);
+    const order = this.getCycleOrder(scheduleList);
     let total = 0;
-    for (let m = 1; m <= maxMod; m++) {
+    for (const m of order) {
       total += weeksMap[m] || 3;
     }
     return total;
@@ -113,8 +143,12 @@ export class ModuleScheduleService {
     return new Date(utc).toISOString().slice(0, 10);
   }
 
-  static nextModule(mod, maxModule = 22) {
-    return (mod % maxModule) + 1;
+  static nextModule(mod, scheduleListOrMax = null) {
+    const order = this.getCycleOrder(Array.isArray(scheduleListOrMax) ? scheduleListOrMax : null);
+    const idx = order.indexOf(Number(mod));
+    if (idx !== -1) return order[(idx + 1) % order.length];
+    const maxModule = typeof scheduleListOrMax === 'number' ? scheduleListOrMax : order.length;
+    return (Number(mod) % maxModule) + 1;
   }
 
   // ==================== VACACIONES ====================
@@ -195,13 +229,15 @@ export class ModuleScheduleService {
 
   /**
    * Calcula el módulo y semana EFECTIVOS de una sección en `nowDate`,
-   * avanzando cíclicamente (1 → ... → 22 → 1) cada 7 días hábiles y pausando en vacaciones.
+   * avanzando cíclicamente (1→4→6→11→13→22→5→12→1) cada 7 días hábiles y pausando en vacaciones.
    */
   static computeEffectiveProgress(section, scheduleList, nowDate = new Date(), vacations = []) {
     const weeksMap = this.buildWeeksMap(scheduleList);
+    const order = this.getCycleOrder(scheduleList);
     const maxModule = this.getMaxModule(scheduleList);
 
-    let mod = Math.max(1, Math.min(maxModule, Number(section?.current_module) || 1));
+    const rawMod = Number(section?.current_module) || 1;
+    let mod = order.includes(rawMod) ? rawMod : Math.max(1, Math.min(maxModule, rawMod));
     let modWeeks = weeksMap[mod] || 3;
     let week = Math.max(1, Math.min(modWeeks, Number(section?.current_week) || 1));
     let weeksElapsed = 0;
@@ -224,7 +260,7 @@ export class ModuleScheduleService {
         week += weeksElapsed;
         while (week > (weeksMap[mod] || 3)) {
           week -= (weeksMap[mod] || 3);
-          mod = this.nextModule(mod, maxModule);
+          mod = this.nextModule(mod, scheduleList);
           modulesAdvanced += 1;
         }
       }
@@ -250,7 +286,7 @@ export class ModuleScheduleService {
 
   /**
    * Calcula los conjuntos de módulos desbloqueados para un alumno dentro de su sección:
-   *  - examModules: módulos YA TERMINADOS acumulativamente desde `student.start_module` hasta antes del módulo actual (cíclico 1→22→1).
+   *  - examModules: módulos YA TERMINADOS acumulativamente desde `student.start_module` hasta antes del módulo actual (ciclo 1→4→6→11→13→22→5→12→1).
    *  - materialModules: todos los `examModules` + el módulo actualmente en curso.
    */
   static getUnlockedModuleSets(section, scheduleList, studentProfile = null, nowDate = new Date(), vacations = []) {
@@ -262,6 +298,7 @@ export class ModuleScheduleService {
       return { examModules, materialModules, progress, startModule: null };
     }
 
+    const order = this.getCycleOrder(scheduleList);
     const maxModule = this.getMaxModule(scheduleList);
     const currentMod = progress.module;
     const rawStart = Number(studentProfile?.start_module);
@@ -282,7 +319,7 @@ export class ModuleScheduleService {
     }
 
     if (completedFullCycle) {
-      for (let m = 1; m <= maxModule; m++) {
+      for (const m of order) {
         examModules.add(m);
         materialModules.add(m);
       }
@@ -291,10 +328,10 @@ export class ModuleScheduleService {
 
     let cursor = startModule;
     let safety = 0;
-    while (cursor !== currentMod && safety < maxModule) {
+    while (cursor !== currentMod && safety < order.length) {
       examModules.add(cursor);
       materialModules.add(cursor);
-      cursor = this.nextModule(cursor, maxModule);
+      cursor = this.nextModule(cursor, scheduleList);
       safety++;
     }
 

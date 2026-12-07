@@ -1430,7 +1430,7 @@
           <!-- Vista 3: Calendario de 22 Módulos -->
           <div id="settings-view-schedule" class="hidden flex flex-col gap-6">
             <div class="glass-panel rounded-2xl p-4 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <p class="text-sm text-gray-300">Define cuántas semanas dura cada uno de los 22 módulos. Cuando una sección completa las semanas de un módulo, avanza automáticamente al siguiente.</p>
+              <p class="text-sm text-gray-300">Define cuántas semanas dura cada uno de los 22 módulos en el orden oficial del ciclo (<strong>1→4, 6→11, 13→22, 5, 12→1</strong>). Al concluir un módulo, la sección avanza automáticamente al siguiente.</p>
               <button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-400 text-white font-bold text-sm shadow-lg flex items-center gap-2 shrink-0" onclick="saveModuleSchedule()">
                 <i data-lucide="save" class="w-4 h-4"></i> Guardar calendario
               </button>
@@ -1526,7 +1526,7 @@
           <select id="edit-student-start-module" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-400">
             <option value="">Automático (módulo actual de la sección)</option>
           </select>
-          <p class="text-[11px] text-gray-500 mt-1 ml-1">Solo se abrirán exámenes a partir de este módulo conforme concluyan sus semanas (ciclo 1→22→1).</p>
+          <p class="text-[11px] text-gray-500 mt-1 ml-1">Solo se abrirán exámenes a partir de este módulo conforme concluyan sus semanas (ciclo 1→…→22→5→12→1).</p>
         </div>
         <div class="mt-2">
           <label class="block text-sm font-medium text-white mb-3 ml-1">Permisos de examen</label>
@@ -2008,7 +2008,7 @@
         <div class="p-3.5 rounded-xl bg-brand-500/10 border border-brand-400/20 text-xs text-gray-300 leading-relaxed">
           <strong class="text-brand-300 block mb-1">¿Cómo se abren los módulos automáticamente?</strong>
           • <strong>Material de estudio:</strong> disponible durante el módulo en curso y anteriores cursados.<br/>
-          • <strong>Exámenes:</strong> se abren automáticamente al terminar las semanas del módulo (acumulativo desde el módulo en que ingresó cada alumno, ciclo 1→22→1).
+          • <strong>Exámenes:</strong> se abren automáticamente al terminar las semanas del módulo (acumulativo desde el módulo en que ingresó cada alumno, ciclo 1→…→22→5→12→1).
         </div>
         <div class="flex flex-col gap-2.5 pt-1">
           <label class="flex items-center gap-2.5 cursor-pointer text-sm text-gray-300">

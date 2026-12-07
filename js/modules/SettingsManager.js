@@ -159,7 +159,7 @@ export class SettingsManager {
       return;
     }
 
-    const schedule = this.store.moduleSchedule;
+    const schedule = ModuleScheduleService.sortByCycleOrder(this.store.moduleSchedule);
     const vacations = this.store.cachedVacations || [];
     const moduleOptions = schedule.map(m =>
       `<option value="${m.module_number}">Módulo ${m.module_number} (${m.weeks} sem.)</option>`
@@ -184,7 +184,7 @@ export class SettingsManager {
         ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30 inline-flex items-center gap-1"><i data-lucide="calendar-off" class="w-3 h-3"></i> En vacaciones hasta ${ModuleScheduleService.formatDateMX(progress.activeVacation.end_date)}</span>`
         : '';
 
-      const nextMod = ModuleScheduleService.nextModule(progress.module, ModuleScheduleService.getMaxModule(schedule));
+      const nextMod = ModuleScheduleService.nextModule(progress.module, schedule);
       const weekHint = progress.isOnVacation
         ? `Avance pausado por vacaciones (${LatexService.escapeAttr(progress.activeVacation.title)})`
         : (progress.remainingWeeksInModule === 0
@@ -248,7 +248,7 @@ export class SettingsManager {
           <div class="flex flex-col gap-2">
             <div class="text-[11px] text-gray-400 bg-white/5 border border-white/5 rounded-xl px-3 py-2 leading-relaxed">
               <i data-lucide="repeat" class="w-3.5 h-3.5 inline text-brand-400 mr-1"></i>
-              <strong>Ciclo 1→22→1:</strong> Material abierto en el módulo actual; exámenes abren al concluir sus semanas (acumulativo desde el módulo en que entró cada alumno).
+              <strong>Ciclo oficial (…→22→5→12→1):</strong> Material y lecciones abiertos en el módulo actual; exámenes abren al concluir sus semanas (acumulativo desde el módulo en que entró cada alumno).
             </div>
             <div class="flex flex-wrap items-center gap-4 pt-1">
               <label class="flex items-center gap-2 cursor-pointer text-xs text-gray-300">
@@ -328,7 +328,8 @@ export class SettingsManager {
 
     const modSel = document.getElementById('sec-modal-module');
     if (modSel) {
-      modSel.innerHTML = this.store.moduleSchedule.map(m =>
+      const orderedSchedule = ModuleScheduleService.sortByCycleOrder(this.store.moduleSchedule);
+      modSel.innerHTML = orderedSchedule.map(m =>
         `<option value="${m.module_number}" ${m.module_number === selectedMod ? 'selected' : ''}>Módulo ${m.module_number} (${m.weeks} semanas)</option>`
       ).join('');
     }
@@ -498,9 +499,10 @@ export class SettingsManager {
     );
     const startModSel = document.getElementById('export-start-module');
     if (startModSel) {
+      const orderedSchedule = ModuleScheduleService.sortByCycleOrder(this.store.moduleSchedule);
       startModSel.innerHTML = [
         `<option value="${progress.module}" selected>Módulo ${progress.module} (actual — solo desde aquí)</option>`,
-        ...this.store.moduleSchedule
+        ...orderedSchedule
           .filter(m => m.module_number !== progress.module)
           .map(m => `<option value="${m.module_number}">Desde Módulo ${m.module_number}</option>`)
       ].join('');
@@ -791,8 +793,8 @@ export class SettingsManager {
     const grid = document.getElementById('settings-schedule-grid');
     if (!grid) return;
 
-    const list = this.store.moduleSchedule;
-    grid.innerHTML = list.map(m => `
+    const list = ModuleScheduleService.sortByCycleOrder(this.store.moduleSchedule);
+    grid.innerHTML = list.map((m, idx) => `
       <div class="glass-panel p-4 rounded-2xl border border-white/10 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-brand-500/20 border border-brand-500/30 text-brand-300 font-outfit font-bold text-sm flex items-center justify-center shrink-0">
@@ -800,7 +802,7 @@ export class SettingsManager {
           </div>
           <div>
             <div class="text-sm font-bold text-white">Módulo ${m.module_number}</div>
-            <div class="text-[11px] text-gray-400">Duración oficial</div>
+            <div class="text-[11px] text-gray-400">Orden #${idx + 1} del ciclo</div>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
