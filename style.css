@@ -5091,6 +5091,12 @@ body,
   color: #047857;
 }
 
+/* Logo adaptativo AulaForge (claro / oscuro sin recuadro) */
+.brand-logo-light { display: none; }
+.brand-logo-dark { display: block; }
+[data-theme-mode="light"] .brand-logo-light { display: block; }
+[data-theme-mode="light"] .brand-logo-dark { display: none; }
+
 .admin-subnav-btn {
   display: inline-flex;
   align-items: center;
@@ -5120,7 +5126,13 @@ body,
 }
 
 @media (max-width: 639px) {
-  .admin-subnav-btn {
+  /* Logo adaptativo AulaForge (claro / oscuro sin recuadro) */
+.brand-logo-light { display: none; }
+.brand-logo-dark { display: block; }
+[data-theme-mode="light"] .brand-logo-light { display: block; }
+[data-theme-mode="light"] .brand-logo-dark { display: none; }
+
+.admin-subnav-btn {
     flex-direction: column;
     gap: 0.25rem;
     padding: 0.5rem 0.25rem;

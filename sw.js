@@ -2,7 +2,7 @@
 //  ExamApp Service Worker — Network-First para assets locales
 // ============================================================
 
-const CACHE_NAME = 'examapp-v2-cache-7';
+const CACHE_NAME = 'examapp-v2-cache-8';
 const CORE_ASSETS = [
   './',
   './index.html',

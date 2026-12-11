@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExamApp — Plataforma de Exámenes V2</title>
-  <meta name="description" content="Plataforma educativa para creación y gestión de exámenes en línea." />
-  <meta name="theme-color" content="#7E69AB" />
+  <title>AulaForge — Plataforma Educativa</title>
+  <meta name="description" content="Plataforma educativa interactiva de clases, lecciones y exámenes en línea." />
+  <meta name="theme-color" content="#082442" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ExamApp" />
+  <meta name="apple-mobile-web-app-title" content="AulaForge" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   
@@ -182,16 +182,14 @@
     <div class="w-full max-w-md mx-auto">
       
       <!-- Hero Header -->
-      <div class="text-center mb-8" data-aos="fade-down" data-aos-duration="1000">
-        <div class="w-16 h-16 rounded-2xl mx-auto mb-4 bg-gradient-to-tr from-brand-400 to-[#ff007f] flex items-center justify-center shadow-[0_0_30px_rgba(155,135,245,0.4)] animate-float">
-          <i data-lucide="graduation-cap" class="w-10 h-10 text-white"></i>
+      <div class="text-center mb-7" data-aos="fade-down" data-aos-duration="1000">
+        <div class="inline-flex items-center justify-center mb-3 animate-float">
+          <img src="./icons/aulaforge-full-dark.png" alt="AulaForge" class="brand-logo-dark h-32 sm:h-36 w-auto object-contain drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)]" />
+          <img src="./icons/aulaforge-full.png" alt="AulaForge" class="brand-logo-light h-32 sm:h-36 w-auto object-contain drop-shadow-[0_8px_20px_rgba(8,36,66,0.14)]" />
         </div>
-        <h1 class="font-outfit text-4xl font-extrabold tracking-tight mb-2">
-          Exam<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-accent-pink to-accent-blue">App</span>
-        </h1>
-        <p class="text-gray-400 font-light">Plataforma Educativa de Exámenes</p>
+        <p class="text-gray-400 font-light text-sm sm:text-base">Plataforma Educativa de Clases y Exámenes</p>
         <button type="button" class="pwa-install-btn hidden mt-4 px-4 py-2 rounded-xl bg-brand-500/20 hover:bg-brand-500/30 border border-brand-400/30 text-brand-300 text-xs font-bold inline-flex items-center gap-2 transition-all active:scale-95" onclick="installPWA()">
-          <i data-lucide="smartphone" class="w-4 h-4"></i> Instalar App en tu dispositivo
+          <i data-lucide="smartphone" class="w-4 h-4"></i> Instalar AulaForge en tu dispositivo
         </button>
       </div>
 
@@ -257,17 +255,18 @@
       <nav class="fixed top-0 w-full z-40 glass-header border-b border-white/10 transition-all duration-300" id="navbar-student">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div class="flex items-center justify-between h-16 sm:h-20">
-            <a href="#" onclick="setStudentMobileTab('home'); return false;" class="flex items-center gap-2.5 sm:gap-3" data-aos="fade-right">
-              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-400 to-accent-blue flex items-center justify-center shadow-lg shadow-brand-400/30">
-                <i data-lucide="graduation-cap" class="text-white w-5 h-5 sm:w-6 sm:h-6"></i>
+            <a href="#" onclick="setStudentMobileTab('home'); return false;" class="flex items-center gap-2 sm:gap-2.5" data-aos="fade-right">
+              <div class="w-10 h-9 sm:w-11 sm:h-10 flex items-center justify-center shrink-0">
+                <img src="./icons/aulaforge-mark-dark.png" alt="AulaForge" class="brand-logo-dark w-full h-full object-contain" />
+                <img src="./icons/aulaforge-mark.png" alt="AulaForge" class="brand-logo-light w-full h-full object-contain" />
               </div>
-              <span class="font-outfit font-bold text-xl sm:text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70">
-                Exam<span class="text-brand-400">App</span>
+              <span class="font-outfit font-bold text-xl sm:text-2xl tracking-tight text-white">
+                Aula<span style="color:#d99416;">Forge</span>
               </span>
             </a>
             
             <div class="flex items-center gap-1.5 sm:gap-4" data-aos="fade-left">
-              <button type="button" class="pwa-install-btn hidden px-2.5 sm:px-3 py-2 rounded-xl bg-brand-500/20 hover:bg-brand-500/30 border border-brand-400/30 text-brand-300 text-xs font-bold items-center gap-1.5 transition-all active:scale-95 flex" onclick="installPWA()" title="Instalar ExamApp">
+              <button type="button" class="pwa-install-btn hidden px-2.5 sm:px-3 py-2 rounded-xl bg-brand-500/20 hover:bg-brand-500/30 border border-brand-400/30 text-brand-300 text-xs font-bold items-center gap-1.5 transition-all active:scale-95 flex" onclick="installPWA()" title="Instalar AulaForge">
                 <i data-lucide="download" class="w-4 h-4"></i>
                 <span class="hidden sm:inline">Instalar App</span>
               </button>
@@ -708,12 +707,13 @@
         <!-- Marca -->
         <div class="h-16 sm:h-20 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
           <a href="#" onclick="showPanel('overview'); return false;" class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-400 to-accent-pink flex items-center justify-center shadow-lg shadow-brand-400/30 shrink-0">
-              <i data-lucide="graduation-cap" class="text-white w-5 h-5"></i>
+            <div class="w-10 h-9 flex items-center justify-center shrink-0">
+              <img src="./icons/aulaforge-mark-dark.png" alt="AulaForge" class="brand-logo-dark w-full h-full object-contain" />
+              <img src="./icons/aulaforge-mark.png" alt="AulaForge" class="brand-logo-light w-full h-full object-contain" />
             </div>
             <div class="admin-sb-brand min-w-0">
               <div class="font-outfit font-bold text-xl tracking-tight text-white leading-none">
-                Exam<span class="text-brand-400">App</span>
+                Aula<span style="color:#d99416;">Forge</span>
               </div>
               <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mt-0.5">Panel Docente</div>
             </div>
@@ -796,11 +796,12 @@
               <!-- Izquierda móvil: Logo + ubicación -->
               <div class="admin-nav-mobile-left items-center gap-2.5 min-w-0">
                 <a href="#" onclick="showPanel('overview'); return false;" class="flex items-center gap-2 shrink-0">
-                  <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-400 to-accent-pink flex items-center justify-center shadow-lg shadow-brand-400/30">
-                    <i data-lucide="graduation-cap" class="text-white w-5 h-5"></i>
+                  <div class="w-9 h-8 flex items-center justify-center shrink-0">
+                    <img src="./icons/aulaforge-mark-dark.png" alt="AulaForge" class="brand-logo-dark w-full h-full object-contain" />
+                    <img src="./icons/aulaforge-mark.png" alt="AulaForge" class="brand-logo-light w-full h-full object-contain" />
                   </div>
                   <span class="font-outfit font-bold text-xl tracking-tight text-white">
-                    Exam<span class="text-brand-400">App</span>
+                    Aula<span style="color:#d99416;">Forge</span>
                   </span>
                 </a>
                 <span id="admin-section-crumb" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 truncate">Inicio</span>
