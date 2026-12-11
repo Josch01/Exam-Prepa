@@ -1,6 +1,99 @@
 // ============================================================
-//  UIManager — Vistas, modales, toasts, tema, dropdowns y selects
+//  UIManager — Vistas, modales, toasts, selector multi-tema, dropdowns y selects
 // ============================================================
+
+export const EXAMAPP_THEMES = [
+  // Temas Claros (Alto contraste WCAG AA/AAA)
+  {
+    id: 'light',
+    mode: 'light',
+    name: 'Cristal Claro',
+    subtitle: 'Limpio, nítido e índigo',
+    bg: '#f4f6fb',
+    card: '#ffffff',
+    accent: '#4f46e5',
+    text: '#0f172a',
+    themeColor: '#4f46e5'
+  },
+  {
+    id: 'paper',
+    mode: 'light',
+    name: 'Papel Sepia',
+    subtitle: 'Cálido para lectura larga',
+    bg: '#f5efe4',
+    card: '#fffdf8',
+    accent: '#b45309',
+    text: '#29221a',
+    themeColor: '#b45309'
+  },
+  {
+    id: 'sage',
+    mode: 'light',
+    name: 'Menta Académica',
+    subtitle: 'Fresco y relajante',
+    bg: '#edf6f2',
+    card: '#ffffff',
+    accent: '#0f766e',
+    text: '#0f2922',
+    themeColor: '#0f766e'
+  },
+  {
+    id: 'rose',
+    mode: 'light',
+    name: 'Lavanda Suave',
+    subtitle: 'Elegante ciruela y rosa',
+    bg: '#f8f2fa',
+    card: '#ffffff',
+    accent: '#7e22ce',
+    text: '#1f1629',
+    themeColor: '#7e22ce'
+  },
+  // Temas Oscuros
+  {
+    id: 'dark',
+    mode: 'dark',
+    name: 'Medianoche',
+    subtitle: 'Oscuro clásico violeta',
+    bg: '#0f1221',
+    card: '#1a1f35',
+    accent: '#9b87f5',
+    text: '#f1f5f9',
+    themeColor: '#7E69AB'
+  },
+  {
+    id: 'ocean',
+    mode: 'dark',
+    name: 'Océano Profundo',
+    subtitle: 'Azul nocturno y cian',
+    bg: '#081322',
+    card: '#10243d',
+    accent: '#38bdf8',
+    text: '#e6f1ff',
+    themeColor: '#0284c7'
+  },
+  {
+    id: 'forest',
+    mode: 'dark',
+    name: 'Bosque Esmeralda',
+    subtitle: 'Verde oscuro y menta',
+    bg: '#091915',
+    card: '#112b24',
+    accent: '#34d399',
+    text: '#e6f7f1',
+    themeColor: '#059669'
+  },
+  {
+    id: 'sunset',
+    mode: 'dark',
+    name: 'Atardecer Ámbar',
+    subtitle: 'Oscuro cálido y coral',
+    bg: '#1a1114',
+    card: '#2a1b20',
+    accent: '#fb923c',
+    text: '#fff1eb',
+    themeColor: '#ea580c'
+  }
+];
 
 export class UIManager {
   constructor() {
@@ -204,42 +297,107 @@ export class UIManager {
     this.syncCustomSelect(selectId);
   }
 
-  // ── Tema Dark / Light ──
+  // ── Sistema Multi-Tema (4 Claros + 4 Oscuros) ──
+  getThemeMeta(themeId) {
+    return EXAMAPP_THEMES.find(t => t.id === themeId) || EXAMAPP_THEMES.find(t => t.id === 'dark');
+  }
+
+  getCurrentTheme() {
+    const id = document.documentElement.getAttribute('data-theme') || 'dark';
+    return this.getThemeMeta(id);
+  }
+
   applySavedTheme() {
     const saved = localStorage.getItem('examapp_theme') || localStorage.getItem('theme') || 'dark';
+    this.setTheme(saved, { silent: true });
+  }
+
+  setTheme(themeId, { silent = false } = {}) {
+    const theme = this.getThemeMeta(themeId);
     const html = document.documentElement;
-    html.setAttribute('data-theme', saved);
-    if (saved === 'light') {
+    html.setAttribute('data-theme', theme.id);
+    html.setAttribute('data-theme-mode', theme.mode);
+
+    if (theme.mode === 'light') {
       html.classList.remove('dark');
     } else {
       html.classList.add('dark');
     }
+
+    const metaColor = document.querySelector('meta[name="theme-color"]');
+    if (metaColor) metaColor.setAttribute('content', theme.themeColor);
+
+    localStorage.setItem('examapp_theme', theme.id);
     this.syncThemeIcons();
+    this.renderThemePicker();
+
+    if (!silent) {
+      this.toast(`Tema aplicado: ${theme.name}`, 'info');
+      if (typeof this.onThemeChanged === 'function') {
+        this.onThemeChanged(theme.id, theme.mode);
+      }
+    }
   }
 
   syncThemeIcons() {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const theme = this.getCurrentTheme();
     document.querySelectorAll('.theme-toggle-icon').forEach(el => {
-      el.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+      el.setAttribute('data-lucide', 'palette');
+    });
+    document.querySelectorAll('.theme-current-label').forEach(el => {
+      el.textContent = theme.name;
     });
     this.updateIcons();
   }
 
-  toggleTheme() {
-    const html = document.documentElement;
-    const isNowLight = html.getAttribute('data-theme') !== 'light';
-    const nextTheme = isNowLight ? 'light' : 'dark';
-    html.setAttribute('data-theme', nextTheme);
-    if (isNowLight) {
-      html.classList.remove('dark');
-    } else {
-      html.classList.add('dark');
-    }
-    localStorage.setItem('examapp_theme', nextTheme);
-    this.syncThemeIcons();
+  renderThemePicker() {
+    const lightGrid = document.getElementById('theme-picker-light-grid');
+    const darkGrid = document.getElementById('theme-picker-dark-grid');
+    if (!lightGrid || !darkGrid) return;
 
-    if (typeof this.onThemeChanged === 'function') {
-      this.onThemeChanged(nextTheme);
-    }
+    const currentId = this.getCurrentTheme().id;
+
+    const cardHtml = (t) => {
+      const isActive = t.id === currentId;
+      return `
+        <button type="button"
+          class="theme-swatch-card ${isActive ? 'is-active' : ''}"
+          onclick="setAppTheme('${t.id}')"
+          aria-pressed="${isActive}">
+          <div class="theme-swatch-preview" style="background:${t.bg}; border-color:${t.mode === 'light' ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.14)'};">
+            <div class="theme-swatch-bar" style="background:${t.card};">
+              <span class="theme-swatch-dot" style="background:${t.accent};"></span>
+              <span class="theme-swatch-line" style="background:${t.text}; opacity:0.65;"></span>
+            </div>
+            <div class="theme-swatch-body">
+              <div class="theme-swatch-box" style="background:${t.card}; border-color:${t.accent}55;">
+                <span class="theme-swatch-pill" style="background:${t.accent};"></span>
+                <span class="theme-swatch-line-sm" style="background:${t.text}; opacity:0.5;"></span>
+              </div>
+            </div>
+          </div>
+          <div class="theme-swatch-meta">
+            <div class="theme-swatch-title-row">
+              <span class="theme-swatch-name">${t.name}</span>
+              ${isActive ? '<span class="theme-swatch-check"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>' : ''}
+            </div>
+            <span class="theme-swatch-sub">${t.subtitle}</span>
+          </div>
+        </button>`;
+    };
+
+    lightGrid.innerHTML = EXAMAPP_THEMES.filter(t => t.mode === 'light').map(cardHtml).join('');
+    darkGrid.innerHTML = EXAMAPP_THEMES.filter(t => t.mode === 'dark').map(cardHtml).join('');
+    this.updateIcons(lightGrid);
+    this.updateIcons(darkGrid);
+  }
+
+  openThemeModal() {
+    this.renderThemePicker();
+    this.openModal('modal-theme-picker');
+  }
+
+  toggleTheme() {
+    this.openThemeModal();
   }
 }

@@ -154,139 +154,7 @@
         font-weight: 600;
     }
 
-    /* ============================================================ */
-    /*  LIGHT THEME (SOPHISTICATED FUTURISTIC GRAY) OVERRIDES       */
-    /* ============================================================ */
-    [data-theme="light"] {
-        --bg: #cbd5e1; /* Distinct Slate 300 - Clearly GRAY, not white */
-        --bg-gradient: radial-gradient(circle at top right, #e2e8f0, #cbd5e1);
-        --card-bg: rgba(255, 255, 255, 0.45);
-        --panel-bg: rgba(255, 255, 255, 0.35);
-        --text-primary: #0f172a; /* Slate 900 */
-        --text-secondary: #334155; /* Slate 700 */
-        --border-color: rgba(71, 85, 105, 0.25); /* Stronger slate border */
-        --glass-blur: blur(25px);
-    }
-
-    [data-theme="light"] body {
-        background: var(--bg-gradient) !important;
-        background-attachment: fixed !important;
-        color: var(--text-primary) !important;
-    }
-
-    [data-theme="light"] .glass-card {
-        background: var(--card-bg) !important;
-        backdrop-filter: var(--glass-blur) !important;
-        -webkit-backdrop-filter: var(--glass-blur) !important;
-        border-color: var(--border-color) !important;
-        box-shadow: 
-            0 10px 25px -5px rgba(0, 0, 0, 0.08), 
-            inset 0 0 40px rgba(255,255,255,0.7) !important; 
-    }
-
-    [data-theme="light"] .glass-panel {
-        background: var(--panel-bg) !important;
-        backdrop-filter: var(--glass-blur) !important;
-        border-color: var(--border-color) !important;
-    }
-
-    [data-theme="light"] .glass-header {
-        background: rgba(255, 255, 255, 0.6) !important;
-        backdrop-filter: var(--glass-blur) !important;
-        border-bottom: 2px solid var(--border-color) !important;
-    }
-
-    [data-theme="light"] #view-auth {
-        background: var(--bg) !important;
-    }
-
-    /* Noise & Blobs for Futuristic Light Mode */
-    [data-theme="light"] .animate-blob {
-        mix-blend-mode: multiply !important;
-        opacity: 0.2 !important;
-    }
-    
-    [data-theme="light"] .bg-\[url\(\'https\:\/\/grainy-gradients\.vercel\.app\/noise\.svg\'\)\] {
-        filter: contrast(120%) opacity(0.3) !important;
-    }
-
-    /* Text & Colors */
-    [data-theme="light"] .text-white, 
-    [data-theme="light"] .text-gray-100 {
-        color: var(--text-primary) !important;
-    }
-
-    [data-theme="light"] .text-gray-200,
-    [data-theme="light"] .text-gray-300,
-    [data-theme="light"] .text-gray-400 {
-        color: var(--text-secondary) !important;
-    }
-
-    /* Custom Dropdowns */
-    [data-theme="light"] .custom-select-trigger {
-        background: rgba(255, 255, 255, 0.75) !important;
-        backdrop-filter: blur(15px) !important;
-        border-color: var(--border-color) !important;
-        color: var(--text-primary) !important;
-    }
-
-    [data-theme="light"] .custom-select-options {
-        background: rgba(255, 255, 255, 0.98) !important;
-        backdrop-filter: blur(30px) !important;
-        border-color: var(--border-color) !important;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
-    }
-
-    [data-theme="light"] .custom-select-option:hover {
-        background: rgba(126, 105, 171, 0.2) !important;
-        color: #5B4A8C !important;
-    }
-    
-    /* Tables and inputs */
-    [data-theme="light"] .admin-tailwind-table thead {
-        background: rgba(0,0,0,0.08) !important;
-    }
-    
-    [data-theme="light"] input, 
-    [data-theme="light"] textarea, 
-    [data-theme="light"] select {
-        background: rgba(255, 255, 255, 0.65) !important;
-        color: var(--text-primary) !important;
-        border-color: var(--border-color) !important;
-    }
-
-    [data-theme="light"] input::placeholder {
-        color: #475569 !important;
-    }
-
-    /* Background Overrides */
-    [data-theme="light"] .bg-brand-900 {
-        background-color: var(--bg) !important;
-    }
-    
-    [data-theme="light"] .bg-black\/20,
-    [data-theme="light"] .bg-black\/30,
-    [data-theme="light"] .bg-black\/40,
-    [data-theme="light"] .bg-black\/50,
-    [data-theme="light"] .bg-black\/60,
-    [data-theme="light"] .bg-black\/80 {
-        background-color: rgba(15, 23, 42, 0.1) !important;
-        backdrop-filter: blur(10px) !important;
-    }
-    
-    [data-theme="light"] .bg-white\/5 {
-        background-color: rgba(15, 23, 42, 0.05) !important;
-    }
-
-    /* Avatar & Brand Colors */
-    [data-theme="light"] .bg-brand-400 .text-white,
-    [data-theme="light"] .bg-brand-600 .text-white,
-    [data-theme="light"] .bg-gradient-to-r .text-white,
-    [data-theme="light"] #student-avatar-big {
-        color: #0f172a !important;
-        background: transparent !important;
-        text-shadow: 0 1px 2px rgba(255,255,255,0.5);
-    }
+    /* El motor multi-tema (4 claros + 4 oscuros) vive centralizado en style.css */
   </style>
 </head>
 
@@ -294,10 +162,10 @@
 
   <!-- Background Animated Blobs -->
   <div class="fixed inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-    <div class="absolute top-0 -left-4 w-72 h-72 bg-brand-400 rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob"></div>
-    <div class="absolute top-0 -right-4 w-72 h-72 bg-accent-pink rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob animation-delay-2000"></div>
-    <div class="absolute -bottom-8 left-20 w-72 h-72 bg-accent-blue rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob animation-delay-4000"></div>
-    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150"></div>
+    <div class="absolute top-0 -left-4 w-72 h-72 bg-brand-400 theme-blob-1 rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob"></div>
+    <div class="absolute top-0 -right-4 w-72 h-72 bg-accent-pink theme-blob-2 rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob animation-delay-2000"></div>
+    <div class="absolute -bottom-8 left-20 w-72 h-72 bg-accent-blue theme-blob-3 rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob animation-delay-4000"></div>
+    <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] theme-noise-layer opacity-20 brightness-100 contrast-150"></div>
   </div>
 
   <!-- Toast container -->
@@ -306,7 +174,11 @@
   <div id="app" class="relative z-10 w-full h-full flex flex-col items-center">
 
     <!-- ======================== VISTA: AUTENTICACIÓN ======================== -->
-    <div class="view active w-full px-4" id="view-auth" style="background: #0d111a; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 2rem; padding-bottom: 2rem;">
+    <div class="view active w-full px-4 relative" id="view-auth" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 2rem; padding-bottom: 2rem;">
+    <button type="button" class="fixed top-4 right-4 z-30 px-3 py-2 rounded-xl glass-panel border border-white/10 text-xs font-semibold text-gray-300 hover:text-white inline-flex items-center gap-2 transition-all active:scale-95" onclick="toggleTheme()" title="Cambiar tema">
+      <i data-lucide="palette" class="w-4 h-4 text-brand-400 theme-toggle-icon"></i>
+      <span class="hidden sm:inline theme-current-label">Tema</span>
+    </button>
     <div class="w-full max-w-md mx-auto">
       
       <!-- Hero Header -->
@@ -900,7 +772,10 @@
                     <span class="flex items-center gap-3"><i data-lucide="inbox" class="w-4 h-4 text-gray-400"></i> Mensajes</span>
                     <span class="bg-brand-500 text-white text-[0.65rem] font-bold px-1.5 rounded-full hidden" id="msg-badge">0</span>
                   </button>
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="toggleTheme(); toggleDropdown('drop-user')"><i data-lucide="sun" class="w-4 h-4 text-gray-400 theme-toggle-icon"></i> Cambiar tema</button>
+                  <button class="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-white/5 transition-colors text-sm" onclick="toggleTheme(); toggleDropdown('drop-user')">
+                    <span class="flex items-center gap-3"><i data-lucide="palette" class="w-4 h-4 text-brand-400 theme-toggle-icon"></i> Temas</span>
+                    <span class="text-[11px] text-gray-400 font-medium theme-current-label">Medianoche</span>
+                  </button>
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="openChangePasswordModal(); toggleDropdown('drop-user')"><i data-lucide="lock" class="w-4 h-4 text-gray-400"></i> Cambiar Contraseña</button>
                   <div class="border-t border-white/10 my-1"></div>
                   <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-red-500/10 text-red-400 transition-colors text-sm" onclick="logout()"><i data-lucide="log-out" class="w-4 h-4"></i> Cerrar Sesión</button>
@@ -2146,7 +2021,7 @@
     <!-- Espacio dividido: Editor izquierda / Preview vivo derecha -->
     <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 min-h-0 overflow-hidden">
       <!-- Panel Izquierdo: Código -->
-      <div class="flex flex-col min-h-0 border-r border-white/10 bg-[#0d111b]">
+      <div class="flex flex-col min-h-0 border-r border-white/10 studio-code-pane">
         <!-- Barra de Snippets SVG -->
         <div class="flex items-center gap-1.5 px-3 py-2 border-b border-white/10 overflow-x-auto custom-scrollbar shrink-0 bg-black/25">
           <button type="button" class="studio-snip-btn" onclick="studioInsertSnippet('table')"><i data-lucide="table" class="w-3.5 h-3.5"></i> Tabla</button>
@@ -2170,7 +2045,7 @@
       </div>
 
       <!-- Panel Derecho: Vista Previa en Vivo -->
-      <div class="flex flex-col min-h-0 bg-[#141927]">
+      <div class="flex flex-col min-h-0 studio-preview-pane">
         <div class="flex items-center justify-between px-4 py-2 border-b border-white/10 bg-black/20 shrink-0">
           <span class="text-xs font-bold text-gray-200 inline-flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5 text-sky-400"></i> Vista Previa en Vivo</span>
           <span class="text-[11px] text-emerald-400 font-medium inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Interactivo</span>
@@ -2215,6 +2090,37 @@
         <button type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-brand-500 text-white font-bold text-sm inline-flex items-center gap-1.5" onclick="insertStudioDriveMedia()">
           <i data-lucide="plus" class="w-4 h-4"></i> Insertar bloque
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: SELECTOR DE TEMAS (8 TEMAS) ======================== -->
+  <div class="modal-overlay hidden fixed inset-0 z-[1300] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm" id="modal-theme-picker">
+    <div class="glass-card w-full max-w-2xl rounded-3xl border border-white/10 flex flex-col max-h-[90vh] shadow-2xl">
+      <div class="flex items-center justify-between p-5 border-b border-white/10">
+        <div>
+          <h3 class="text-lg font-outfit font-bold text-white flex items-center gap-2">
+            <i data-lucide="palette" class="w-5 h-5 text-brand-400"></i> Personalizar Apariencia
+          </h3>
+          <p class="text-xs text-gray-400 mt-0.5">Elige entre 4 temas claros de alto contraste y 4 temas oscuros.</p>
+        </div>
+        <button type="button" class="p-2 rounded-xl hover:bg-white/10 text-gray-400 transition-colors" onclick="closeModal('modal-theme-picker')">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto custom-scrollbar flex flex-col gap-5">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+            <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i> Temas Claros (Alto Contraste)
+          </div>
+          <div id="theme-picker-light-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">
+            <i data-lucide="moon" class="w-3.5 h-3.5 text-brand-400"></i> Temas Oscuros
+          </div>
+          <div id="theme-picker-dark-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
       </div>
     </div>
   </div>

@@ -615,7 +615,7 @@ export class LessonRenderer {
   }
 
   static _buildWidgetHTML(content, customTitle) {
-    const isLight = typeof document !== 'undefined' && document.documentElement?.getAttribute('data-theme') === 'light';
+    const isLight = typeof document !== 'undefined' && document.documentElement?.getAttribute('data-theme-mode') === 'light';
     const doc = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:14px;font-family:Inter,system-ui,sans-serif;background:${isLight ? '#f8fafc' : '#111625'};color:${isLight ? '#0f172a' : '#f1f5f9'};overflow-x:hidden;}*{box-sizing:border-box;}</style></head><body>${content}</body></html>`;
     return `
       <div class="lesson-card lesson-widget-card">
@@ -684,7 +684,7 @@ export class LessonRenderer {
   static async _renderMermaidBlocks(container, mermaids) {
     try {
       await this._loadScript('mermaid', CDN_LIBS.mermaid);
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const isLight = document.documentElement.getAttribute('data-theme-mode') === 'light';
       window.mermaid.initialize({
         startOnLoad: false,
         theme: isLight ? 'default' : 'dark',
@@ -713,7 +713,7 @@ export class LessonRenderer {
   static async _renderPlotlyBlocks(container, plots2d, plots3d) {
     try {
       await this._loadScript('plotly', CDN_LIBS.plotly);
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const isLight = document.documentElement.getAttribute('data-theme-mode') === 'light';
       const fontColor = isLight ? '#0f172a' : '#e2e8f0';
       const gridColor = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.12)';
       const paperBg = 'rgba(0,0,0,0)';

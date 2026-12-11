@@ -130,6 +130,14 @@ export class ExamApp {
       if (adminView && !adminView.classList.contains('hidden')) {
         this.analytics.render();
       }
+      const studioEl = document.getElementById('lesson-studio-container');
+      if (studioEl && !studioEl.classList.contains('hidden')) {
+        this.lessonStudio.onInput(true);
+      }
+      const readerEl = document.getElementById('view-lesson-reader');
+      if (readerEl && !readerEl.classList.contains('hidden') && this.studentLessons.currentLessonId) {
+        this.studentLessons.openLesson(this.studentLessons.currentLessonId);
+      }
     };
   }
 
@@ -174,6 +182,7 @@ export class ExamApp {
       openLightbox: (url) => this.ui.openLightbox(url),
       toggleDropdown: (id) => this.ui.toggleDropdown(id),
       toggleTheme: () => this.ui.toggleTheme(),
+      setAppTheme: (id) => this.ui.setTheme(id),
       pickCustomOption: (selectId, index) => this.ui.pickCustomOption(selectId, index),
       updateIcons: () => this.ui.updateIcons(),
       fixDriveUrl: (url) => LatexService.fixDriveUrl(url),

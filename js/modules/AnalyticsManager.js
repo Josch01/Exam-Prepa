@@ -33,7 +33,7 @@ export class AnalyticsManager {
 
       this.ui.syncCustomSelect('analytics-exam-filter');
 
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const isLight = document.documentElement.getAttribute('data-theme-mode') === 'light';
       const gridColor = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.06)';
       const tickColor = isLight ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.5)';
       const labelColor = isLight ? 'rgba(0,0,0,0.7)' : 'rgba(255,255,255,0.7)';
