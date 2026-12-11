@@ -238,6 +238,8 @@ export class ExamApp {
       // Admin Dashboard y Analíticas
       renderAdmin: () => this.admin.render(),
       showPanel: (name) => this.admin.showPanel(name),
+      openAdminContentHub: () => this.admin.openContentHub(),
+      toggleAdminSidebar: () => this.admin.toggleSidebar(),
       toggleSidebarGroup: (id) => this.admin.toggleSidebarGroup(id),
       applyStudentFilters: () => this.admin.applyStudentFilters(),
       filterUnassignedStudents: () => this.admin.filterUnassignedStudents(),

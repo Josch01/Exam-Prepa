@@ -2,7 +2,7 @@
 //  ExamApp Service Worker — Network-First para assets locales
 // ============================================================
 
-const CACHE_NAME = 'examapp-v2-cache-6';
+const CACHE_NAME = 'examapp-v2-cache-7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -37,8 +37,9 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Nunca cachear llamadas a Supabase (Auth, REST, Realtime)
+  // Nunca cachear llamadas a Supabase (Auth, REST, Realtime) ni pruebas en localhost
   if (url.hostname.includes('supabase.co')) return;
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return;
 
   // Estrategia Network-First para recursos del mismo origen (siempre muestra actualizaciones)
   if (url.origin === self.location.origin) {

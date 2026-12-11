@@ -16,10 +16,12 @@ export class AdminDashboard {
     this.liveQuiz = liveQuiz;
     this.settings = settings;
     this.lessonStudio = lessonStudio;
+    this.lastContentPanel = 'exams'; // 'exams' | 'lessons' | 'material' | 'announcements'
   }
 
   async render() {
     this.ui.syncThemeIcons();
+    this.applySavedSidebarState();
 
     const user = this.store.currentUser;
     if (user) {
@@ -69,7 +71,29 @@ export class AdminDashboard {
     this.messaging.startPolling();
   }
 
+  applySavedSidebarState() {
+    const view = document.getElementById('view-admin');
+    if (!view) return;
+    const collapsed = localStorage.getItem('examapp_admin_sidebar_collapsed') === '1';
+    view.classList.toggle('sidebar-collapsed', collapsed);
+  }
+
+  toggleSidebar() {
+    const view = document.getElementById('view-admin');
+    if (!view) return;
+    const nowCollapsed = view.classList.toggle('sidebar-collapsed');
+    localStorage.setItem('examapp_admin_sidebar_collapsed', nowCollapsed ? '1' : '0');
+  }
+
+  openContentHub() {
+    this.showPanel(this.lastContentPanel || 'exams');
+  }
+
   showPanel(name) {
+    const contentPanels = new Set(['exams', 'lessons', 'material', 'announcements']);
+    const isContent = contentPanels.has(name);
+    if (isContent) this.lastContentPanel = name;
+
     document.querySelectorAll('.admin-panel').forEach(p => {
       p.classList.remove('active');
       p.classList.add('hidden');
@@ -80,9 +104,52 @@ export class AdminDashboard {
       panel.classList.remove('hidden');
     }
 
+    // Mostrar/ocultar sub-barra segmentada móvil del Hub de Contenido
+    const subnav = document.getElementById('admin-content-subnav');
+    if (subnav) {
+      subnav.classList.toggle('hidden', !isContent);
+      subnav.querySelectorAll('[data-content-panel]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-content-panel') === name);
+      });
+    }
+
+    // Sincronizar estado activo en Sidebar Izquierdo (PC/Tableta)
+    document.querySelectorAll('#admin-sidebar [data-sb-panel]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-sb-panel') === name);
+    });
+
+    // Sincronizar estado activo en Barra Inferior Móvil
+    const activeGroup = isContent ? 'content' : name;
+    document.querySelectorAll('#admin-bottom-nav [data-admin-group]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-admin-group') === activeGroup);
+    });
+
+    // Actualizar breadcrumb en móvil y en PC/tableta
+    const panelMeta = {
+      overview: { group: 'Principal', label: 'Inicio' },
+      students: { group: 'Principal', label: 'Alumnos' },
+      exams: { group: 'Contenido', label: 'Exámenes' },
+      lessons: { group: 'Contenido', label: 'Lecciones Studio' },
+      material: { group: 'Contenido', label: 'Material de Estudio' },
+      announcements: { group: 'Contenido', label: 'Anuncios' },
+      live: { group: 'Herramientas', label: 'Quiz en Vivo' },
+      settings: { group: 'Herramientas', label: 'Ajustes y Secciones' },
+      messages: { group: 'Cuenta', label: 'Mensajes' }
+    };
+    const meta = panelMeta[name] || { group: 'Panel', label: 'Inicio' };
+
+    const crumb = document.getElementById('admin-section-crumb');
+    if (crumb) crumb.textContent = meta.label;
+    const deskGroup = document.getElementById('admin-desktop-group');
+    if (deskGroup) deskGroup.textContent = meta.group;
+    const deskCrumb = document.getElementById('admin-desktop-crumb');
+    if (deskCrumb) deskCrumb.textContent = meta.label;
+
     document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
     const navItem = document.getElementById('nav-' + name);
     if (navItem) navItem.classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (name === 'material') this.content.renderMaterialPanel();
     if (name === 'announcements') this.content.renderAnnouncementsPanel();

@@ -701,94 +701,184 @@
     </div>
 
     <!-- ======================== VISTA: ADMINISTRADOR ======================== -->
-    <div class="view hidden w-full h-full flex flex-col md:flex-row bg-transparent" id="view-admin">
-      
-      <!-- Top Navbar (Desktop & Mobile) -->
-      <nav class="absolute top-0 w-full z-50 glass-header border-b border-white/10 transition-all duration-300" id="admin-navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex items-center justify-between h-20">
-            <!-- Logo -->
-            <a href="#" onclick="showPanel('overview')" class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-400 to-accent-pink flex items-center justify-center shadow-lg shadow-brand-400/30">
-                <i data-lucide="graduation-cap" class="text-white w-5 h-5"></i>
-              </div>
-              <span class="font-outfit font-bold text-2xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-white/70 hidden sm:block">
+    <div class="view hidden w-full min-h-screen bg-transparent" id="view-admin">
+
+      <!-- Barra Lateral Izquierda (PC y Tableta >= 768px) -->
+      <aside id="admin-sidebar" class="admin-sidebar-rail fixed top-0 left-0 bottom-0 z-40" aria-label="Menú lateral docente">
+        <!-- Marca -->
+        <div class="h-16 sm:h-20 px-4 flex items-center justify-between border-b border-white/10 shrink-0">
+          <a href="#" onclick="showPanel('overview'); return false;" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-400 to-accent-pink flex items-center justify-center shadow-lg shadow-brand-400/30 shrink-0">
+              <i data-lucide="graduation-cap" class="text-white w-5 h-5"></i>
+            </div>
+            <div class="admin-sb-brand min-w-0">
+              <div class="font-outfit font-bold text-xl tracking-tight text-white leading-none">
                 Exam<span class="text-brand-400">App</span>
-              </span>
-            </a>
-            
-            <div class="flex items-center gap-2 sm:gap-4">
-              
-              <!-- Dropdown: Gestión -->
-              <div class="relative group">
-                <button class="p-2 sm:px-4 sm:py-2 flex items-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95" onclick="toggleDropdown('drop-gest')">
-                  <i data-lucide="grid" class="w-5 h-5 text-gray-300"></i>
-                  <span class="hidden sm:inline font-semibold text-sm">Gestión</span>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 hidden sm:inline transition-transform" id="icon-drop-gest"></i>
-                </button>
-                <div id="drop-gest" class="hidden absolute right-0 mt-3 w-52 bg-gray-900 border border-white/10 rounded-2xl shadow-xl overflow-hidden z-50">
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('students'); toggleDropdown('drop-gest')"><i data-lucide="users" class="w-4 h-4 text-gray-400"></i> Alumnos</button>
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('exams'); toggleDropdown('drop-gest')"><i data-lucide="file-text" class="w-4 h-4 text-gray-400"></i> Exámenes</button>
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm text-sky-300 font-semibold" onclick="showPanel('lessons'); toggleDropdown('drop-gest')"><i data-lucide="book-marked" class="w-4 h-4 text-sky-400"></i> Lecciones Studio</button>
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('material'); toggleDropdown('drop-gest')"><i data-lucide="book-open" class="w-4 h-4 text-gray-400"></i> Material</button>
-                  <div class="border-t border-white/10 my-1"></div>
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="showPanel('announcements'); toggleDropdown('drop-gest')"><i data-lucide="megaphone" class="w-4 h-4 text-gray-400"></i> Anuncios</button>
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm text-emerald-300" onclick="showPanel('live'); initLivePanel(); toggleDropdown('drop-gest')"><i data-lucide="zap" class="w-4 h-4 text-emerald-400"></i> Quiz en Vivo</button>
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm text-brand-300 font-semibold" onclick="showPanel('settings'); toggleDropdown('drop-gest')"><i data-lucide="sliders" class="w-4 h-4 text-brand-400"></i> Ajustes y Secciones</button>
-                </div>
               </div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-gray-400 mt-0.5">Panel Docente</div>
+            </div>
+          </a>
+        </div>
 
-              <!-- Button: Ajustes rápidos -->
-              <button class="p-2 flex items-center gap-2 rounded-xl bg-brand-500/15 hover:bg-brand-500/25 text-brand-300 border border-brand-400/25 transition-all active:scale-95" onclick="showPanel('settings')" title="Ajustes de Secciones y Módulos">
-                <i data-lucide="settings" class="w-5 h-5"></i>
-                <span class="hidden lg:inline text-xs font-bold">Ajustes</span>
+        <!-- Enlaces agrupados -->
+        <nav class="flex-1 overflow-y-auto custom-scrollbar px-3 py-4 flex flex-col gap-5">
+          <div>
+            <div class="admin-sb-group-label">Principal</div>
+            <div class="flex flex-col gap-1">
+              <button type="button" class="admin-sb-item active" data-sb-panel="overview" onclick="showPanel('overview')" title="Inicio">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                <span class="admin-sb-text">Inicio</span>
               </button>
-
-              <!-- Button: Instalar PWA -->
-              <button type="button" class="pwa-install-btn hidden p-2 sm:px-3 flex items-center gap-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 text-xs font-bold transition-all active:scale-95" onclick="installPWA()" title="Instalar ExamApp">
-                <i data-lucide="download" class="w-4 h-4"></i>
-                <span class="hidden lg:inline">Instalar</span>
+              <button type="button" class="admin-sb-item" data-sb-panel="students" onclick="showPanel('students')" title="Alumnos">
+                <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                <span class="admin-sb-text">Alumnos</span>
               </button>
-
-              <!-- Button: Herramientas (En Vivo) -->
-              <button class="hidden sm:flex p-2 items-center gap-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 transition-all active:scale-95" onclick="showPanel('live');initLivePanel()" title="Quiz en Vivo">
-                <i data-lucide="zap" class="w-5 h-5"></i>
-              </button>
-
-              <!-- Dropdown: Avatar & Config -->
-              <div class="relative group">
-                <button class="flex items-center gap-2 px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white/5 border border-white/10 active:scale-95 transition-all hover:bg-white/10" onclick="toggleDropdown('drop-user')">
-                  <div class="w-8 h-8 rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 flex items-center justify-center text-sm font-bold shadow-inner text-white" id="admin-avatar">
-                    AJ
-                  </div>
-                  <div class="hidden md:flex flex-col text-left mr-1">
-                    <span class="text-[0.8rem] font-bold leading-tight text-white mb-0" id="admin-name-label">Admin</span>
-                    <span class="text-[0.65rem] text-brand-400 font-bold leading-tight tracking-wider" id="admin-role-label">Profesor</span>
-                  </div>
-                  <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 hidden md:inline transition-transform" id="icon-drop-user"></i>
-                </button>
-                <div id="drop-user" class="hidden absolute right-0 mt-3 w-56 bg-gray-900 border border-white/10 rounded-2xl shadow-xl overflow-hidden z-50">
-                  <button class="w-full text-left px-4 py-3 flex items-center justify-between hover:bg-white/5 transition-colors text-sm" onclick="showPanel('messages'); loadInbox(); toggleDropdown('drop-user')">
-                    <span class="flex items-center gap-3"><i data-lucide="inbox" class="w-4 h-4 text-gray-400"></i> Mensajes</span>
-                    <span class="bg-brand-500 text-white text-[0.65rem] font-bold px-1.5 rounded-full hidden" id="msg-badge">0</span>
-                  </button>
-                  <button class="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-white/5 transition-colors text-sm" onclick="toggleTheme(); toggleDropdown('drop-user')">
-                    <span class="flex items-center gap-3"><i data-lucide="palette" class="w-4 h-4 text-brand-400 theme-toggle-icon"></i> Temas</span>
-                    <span class="text-[11px] text-gray-400 font-medium theme-current-label">Medianoche</span>
-                  </button>
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="openChangePasswordModal(); toggleDropdown('drop-user')"><i data-lucide="lock" class="w-4 h-4 text-gray-400"></i> Cambiar Contraseña</button>
-                  <div class="border-t border-white/10 my-1"></div>
-                  <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-red-500/10 text-red-400 transition-colors text-sm" onclick="logout()"><i data-lucide="log-out" class="w-4 h-4"></i> Cerrar Sesión</button>
-                </div>
-              </div>
-              
             </div>
           </div>
-        </div>
-      </nav>
 
-      <!-- Main Content -->
-      <main class="w-full min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 admin-main">
+          <div>
+            <div class="admin-sb-group-label">Contenido</div>
+            <div class="flex flex-col gap-1">
+              <button type="button" class="admin-sb-item" data-sb-panel="exams" onclick="showPanel('exams')" title="Exámenes">
+                <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+                <span class="admin-sb-text">Exámenes</span>
+              </button>
+              <button type="button" class="admin-sb-item" data-sb-panel="lessons" onclick="showPanel('lessons')" title="Lecciones Studio">
+                <i data-lucide="book-marked" class="w-4 h-4 shrink-0"></i>
+                <span class="admin-sb-text">Lecciones Studio</span>
+              </button>
+              <button type="button" class="admin-sb-item" data-sb-panel="material" onclick="showPanel('material')" title="Material de Estudio">
+                <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                <span class="admin-sb-text">Material</span>
+              </button>
+              <button type="button" class="admin-sb-item" data-sb-panel="announcements" onclick="showPanel('announcements')" title="Anuncios">
+                <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+                <span class="admin-sb-text">Anuncios</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="admin-sb-group-label">Herramientas</div>
+            <div class="flex flex-col gap-1">
+              <button type="button" class="admin-sb-item admin-sb-live" data-sb-panel="live" onclick="showPanel('live')" title="Quiz en Vivo">
+                <i data-lucide="zap" class="w-4 h-4 shrink-0"></i>
+                <span class="admin-sb-text">Quiz en Vivo</span>
+              </button>
+              <button type="button" class="admin-sb-item" data-sb-panel="settings" onclick="showPanel('settings')" title="Ajustes y Secciones">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i>
+                <span class="admin-sb-text">Ajustes y Secciones</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Pie del sidebar -->
+        <div class="p-3 border-t border-white/10 flex flex-col gap-1.5 shrink-0">
+          <button type="button" class="pwa-install-btn hidden admin-sb-item" onclick="installPWA()" title="Instalar ExamApp">
+            <i data-lucide="download" class="w-4 h-4 shrink-0 text-sky-400"></i>
+            <span class="admin-sb-text">Instalar App</span>
+          </button>
+          <button type="button" class="admin-sb-item" onclick="toggleTheme()" title="Cambiar tema">
+            <i data-lucide="palette" class="w-4 h-4 shrink-0 text-brand-400 theme-toggle-icon"></i>
+            <span class="admin-sb-text flex-1 text-left">Tema</span>
+            <span class="admin-sb-text text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/5 text-gray-400 theme-current-label">Medianoche</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Área Principal (a la derecha del sidebar en PC/Tableta) -->
+      <div class="admin-workspace flex-1 flex flex-col min-w-0 w-full min-h-screen">
+        <!-- Top Navbar Despejado -->
+        <nav class="sticky top-0 z-30 glass-header border-b border-white/10 transition-all duration-300" id="admin-navbar">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+              <!-- Izquierda móvil: Logo + ubicación -->
+              <div class="admin-nav-mobile-left items-center gap-2.5 min-w-0">
+                <a href="#" onclick="showPanel('overview'); return false;" class="flex items-center gap-2 shrink-0">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-400 to-accent-pink flex items-center justify-center shadow-lg shadow-brand-400/30">
+                    <i data-lucide="graduation-cap" class="text-white w-5 h-5"></i>
+                  </div>
+                  <span class="font-outfit font-bold text-xl tracking-tight text-white">
+                    Exam<span class="text-brand-400">App</span>
+                  </span>
+                </a>
+                <span id="admin-section-crumb" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 truncate">Inicio</span>
+              </div>
+
+              <!-- Izquierda PC/Tableta: Botón colapsar sidebar + título de sección -->
+              <div class="admin-nav-desktop-left items-center gap-3 min-w-0">
+                <button type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 transition-all active:scale-95" onclick="toggleAdminSidebar()" title="Colapsar o expandir barra lateral">
+                  <i data-lucide="panel-left" class="w-4 h-4"></i>
+                </button>
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="admin-desktop-group" class="text-xs font-semibold uppercase tracking-wider text-gray-400">Principal</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-gray-500"></i>
+                  <span id="admin-desktop-crumb" class="font-outfit font-bold text-base text-white truncate">Inicio</span>
+                </div>
+              </div>
+
+              <!-- Derecha: Solo Instalar móvil (si aplica) + Menú de Usuario -->
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" class="pwa-install-btn hidden admin-mobile-only p-2 flex items-center gap-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/25 text-xs font-bold transition-all active:scale-95" onclick="installPWA()" title="Instalar ExamApp">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Dropdown: Avatar & Cuenta -->
+                <div class="relative group">
+                  <button class="flex items-center gap-2 px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white/5 border border-white/10 active:scale-95 transition-all hover:bg-white/10" onclick="toggleDropdown('drop-user')">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 flex items-center justify-center text-sm font-bold shadow-inner text-white" id="admin-avatar">
+                      AJ
+                    </div>
+                    <div class="admin-user-meta text-left mr-1">
+                      <span class="text-[0.8rem] font-bold leading-tight text-white mb-0 max-w-[130px] truncate" id="admin-name-label">Admin</span>
+                      <span class="text-[0.65rem] text-brand-400 font-bold leading-tight tracking-wider" id="admin-role-label">Profesor</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 transition-transform" id="icon-drop-user"></i>
+                  </button>
+                  <div id="drop-user" class="hidden absolute right-0 mt-3 w-60 bg-gray-900 border border-white/10 rounded-2xl shadow-xl overflow-hidden z-50">
+                    <button class="w-full text-left px-4 py-3 flex items-center justify-between hover:bg-white/5 transition-colors text-sm" onclick="showPanel('messages'); loadInbox(); toggleDropdown('drop-user')">
+                      <span class="flex items-center gap-3"><i data-lucide="inbox" class="w-4 h-4 text-gray-400"></i> Mensajes</span>
+                      <span class="bg-brand-500 text-white text-[0.65rem] font-bold px-1.5 rounded-full hidden" id="msg-badge">0</span>
+                    </button>
+                    <button class="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-white/5 transition-colors text-sm" onclick="toggleTheme(); toggleDropdown('drop-user')">
+                      <span class="flex items-center gap-3"><i data-lucide="palette" class="w-4 h-4 text-brand-400 theme-toggle-icon"></i> Temas</span>
+                      <span class="text-[11px] text-gray-400 font-medium theme-current-label">Medianoche</span>
+                    </button>
+                    <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-white/5 transition-colors text-sm" onclick="openChangePasswordModal(); toggleDropdown('drop-user')"><i data-lucide="lock" class="w-4 h-4 text-gray-400"></i> Cambiar Contraseña</button>
+                    <div class="border-t border-white/10 my-1"></div>
+                    <button class="w-full text-left px-4 py-3 flex items-center gap-3 hover:bg-red-500/10 text-red-400 transition-colors text-sm" onclick="logout()"><i data-lucide="log-out" class="w-4 h-4"></i> Cerrar Sesión</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="w-full flex-1 pt-6 sm:pt-8 pb-28 md:pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 admin-main">
+
+          <!-- Sub-navegación móvil del Hub de Contenido (en PC/tableta ya está en el sidebar) -->
+          <div id="admin-content-subnav" class="hidden md:hidden mb-6">
+            <div class="admin-subnav-bar glass-panel rounded-2xl p-1.5 border border-white/10 grid grid-cols-4 gap-1 w-full">
+              <button type="button" class="admin-subnav-btn" data-content-panel="exams" onclick="showPanel('exams')">
+                <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+                <span>Exámenes</span>
+              </button>
+              <button type="button" class="admin-subnav-btn" data-content-panel="lessons" onclick="showPanel('lessons')">
+                <i data-lucide="book-marked" class="w-4 h-4 shrink-0"></i>
+                <span>Lecciones</span>
+              </button>
+              <button type="button" class="admin-subnav-btn" data-content-panel="material" onclick="showPanel('material')">
+                <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+                <span>Material</span>
+              </button>
+              <button type="button" class="admin-subnav-btn" data-content-panel="announcements" onclick="showPanel('announcements')">
+                <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+                <span>Anuncios</span>
+              </button>
+            </div>
+          </div>
 
         <!-- Panel: Resumen / Centro de Comando -->
         <div class="admin-panel active w-full fade-in" id="panel-overview">
@@ -1314,7 +1404,34 @@
           </div>
         </div>
 
-      </main>
+        </main>
+      </div><!-- .admin-workspace -->
+
+      <!-- Barra de Navegación Inferior Móvil para Maestros (5 Pilares) -->
+      <nav id="admin-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-50 student-bottom-nav" aria-label="Navegación rápida docente">
+        <div class="student-bottom-nav-inner">
+          <button type="button" class="sbn-item active" data-admin-group="overview" onclick="showPanel('overview')">
+            <span class="sbn-icon"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Inicio</span>
+          </button>
+          <button type="button" class="sbn-item" data-admin-group="students" onclick="showPanel('students')">
+            <span class="sbn-icon"><i data-lucide="users" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Alumnos</span>
+          </button>
+          <button type="button" class="sbn-item" data-admin-group="content" onclick="window.openAdminContentHub ? openAdminContentHub() : showPanel('exams')">
+            <span class="sbn-icon"><i data-lucide="folder-kanban" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Contenido</span>
+          </button>
+          <button type="button" class="sbn-item sbn-quiz" data-admin-group="live" onclick="showPanel('live')">
+            <span class="sbn-icon"><i data-lucide="zap" class="w-5 h-5"></i></span>
+            <span class="sbn-label">En Vivo</span>
+          </button>
+          <button type="button" class="sbn-item" data-admin-group="settings" onclick="showPanel('settings')">
+            <span class="sbn-icon"><i data-lucide="sliders-horizontal" class="w-5 h-5"></i></span>
+            <span class="sbn-label">Ajustes</span>
+          </button>
+        </div>
+      </nav>
     </div>
   </div><!-- #app -->
 
@@ -2125,7 +2242,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=7"></script>
 </body>
 
 </html>
