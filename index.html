@@ -70,7 +70,7 @@
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
   <!-- Estilos base y remanentes -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=8" />
   
   <style>
     .lucide { vertical-align: middle; }
@@ -155,6 +155,10 @@
     }
 
     /* El motor multi-tema (4 claros + 4 oscuros) vive centralizado en style.css */
+    .brand-logo-light { display: none; }
+    .brand-logo-dark { display: block; }
+    [data-theme-mode="light"] .brand-logo-light { display: block; }
+    [data-theme-mode="light"] .brand-logo-dark { display: none; }
   </style>
 </head>
 
